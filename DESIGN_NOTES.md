@@ -210,6 +210,57 @@ uses three lighter grades, calibrated by eye against the originals:
 The `place-*` frames (Sense of Place) remain **mood**, so they keep the round-5 family grade — they
 were not repopulated. The eyebrow-contrast measurement above still governs the hero (unchanged).
 
+## Round 9 — craft pass (mobile-primary fixes, desktop canvas, measured a11y)
+
+A screenshot audit at 390/1440 plus an independent design-director review drove six changes.
+Nothing here touched the tokens, the motion doctrine, the content, or the hero/video/LCP path.
+
+**Imagery — the round-8 HOME_GRADE table above is AMENDED for two frames.** HOME_GRADE
+(`saturation=0.86`) kept the homes "appealing and true", but measurement showed two daylight
+frames still sat outside the muted family (SATAVG: hero 13.3, place 14.0–14.9 vs **gallery-1
+19.6**, **gallery-3 25.2**) — on the ink gallery band they read as bright MLS thumbnails, the
+one place §4's "one shoot" law visibly broke. Fixed with the round-5 equalization method: a
+measured `eq=saturation` on top of each image's existing HOME_GRADE (color-balance/contrast
+preserved, so they stay consistent with the untouched gallery-2/4/5):
+
+| image | before | ×sat | after |
+|---|---|---|---|
+| gallery-1 (Skislope) | 19.65 | 0.75 | 15.32 |
+| gallery-3 (Eastbourne) | 25.25 | 0.57 | 14.70 |
+
+Whole outdoor set now clusters **13.3–15.3**. The homes land at the TOP of the family band
+(~15), not at the mood frames' ~14 — so "appealing, not muted into sameness" still holds.
+gallery-2 (13.6) / gallery-4 (10.8, a dusk frame — naturally lower) / gallery-5 (13.8) were
+already in-family and were NOT touched.
+
+**Layout / composition**
+- **Story (mobile):** the letter-style sign-off (§7.3) used to render right after the portrait —
+  i.e. BEFORE the story it closes — because it lived in the left column and mobile collapses to
+  source order. The section is now an explicit two-row grid so placement is independent of DOM
+  order: portrait top-left, narrative spanning the right column, signature bottom-left/self-end.
+  DOM order (portrait → narrative → signature) is now also the correct mobile reading order.
+  **Do not re-nest the signature inside the portrait column** — that reintroduces the bug.
+- **Portfolio + Place (desktop):** headers are two-column (title left, intro right at the title's
+  baseline) so the 1440 canvas is used instead of a left-clinging column over a dead field.
+- **Credibility (desktop):** the narrative column centers vertically against the taller off-axis
+  stat grid, closing the empty lower-left field.
+- **Testimonials (desktop):** `md:mt-auto` on the figcaption drops both attributions to a shared
+  baseline so unequal-length quotes don't leave the shorter name floating.
+- **Approach (mobile):** a hairline separates the two stacked tracks (mirrors the desktop rule).
+- **Section padding:** mobile floor 3.75rem → **4.25rem** — §4 mandates "never under 4rem mobile".
+
+**Accessibility (measured).** `text-snow/40` (~3.6:1) and `/45` (~4.29:1) on `--ink` failed AA;
+raised to `/55` (~5.7:1). Contact placeholders `/30` (~2.8:1) → `/45`. Lighthouse accessibility
+**96 → 100**. A11Y FLOOR: keep readable snow-on-ink labels at ≥ `/55` (noted in index.css).
+
+**Deliberately NOT changed** (reviewer suggestions rejected, with cause):
+- *"Add a record/highest-sale stat, drop CA · NV"* — `verified_facts.md` publishes only three
+  figures and explicitly forbids inventing a fourth or labelling anything a record. The three
+  round numbers are her REAL published claims; CA · NV is the sanctioned checkable fourth slot.
+- *"Make the Channel band dark"* — that recreates the three-ink tail (Channel→Contact→Footer)
+  the round-6 note above deliberately solved. Channel stays `--snow` with dark episode covers.
+- *"Trim the `|` in the YouTube episode title"* — titles are reproduced verbatim.
+
 ### Two content-integrity fixes during the swap
 - **Watermark removed:** the 843 Tanager source frame carried an "IVR" photographer watermark in
   the bottom-left. Re-cropped the source (`crop=1086:670:0:0`) before re-grading so `gallery-2.webp`
