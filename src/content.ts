@@ -19,9 +19,10 @@ export const site = {
   brand: "Tahoe Prime",
   role: "REALTOR® · California & Nevada",
   region: "Lake Tahoe",
-  // Unverified — client provides (see CONTENT_TODO.md). All-zero formatting
-  // reads as an obvious placeholder without code-y braces in the chrome.
-  phone: "(000) 000-0000",
+  // Unverified — client provides (see CONTENT_TODO.md). The X-pattern reads
+  // unmistakably as a placeholder token in the chrome — not an accidentally-fake
+  // real number (reviewer item 7) — without code-y braces.
+  phone: "(XXX) XXX-XXXX",
   phoneHref: "tel:+10000000000",
   // "email@" local part reads as an obvious placeholder on the verified domain.
   email: "email@tahoeprime.com",
@@ -114,8 +115,8 @@ export const portfolio = {
     },
     {
       img: "/media/gallery-3.webp",
-      alt: "A rustic fence line below the granite of Olympic Valley — an interim Tahoe setting, not a pictured home.",
-      area: "Olympic Valley",
+      alt: "An overhead view of a lone boat on the turquoise shallows off Crystal Bay, granite boulders clear beneath the surface — an interim Tahoe setting, not a pictured home.",
+      area: "Crystal Bay",
       meta: "$X,XXX,XXX · Represented Seller",
       span: "full",
     },
@@ -155,18 +156,18 @@ export const place = {
   title: "She knows both sides of the line.",
   intro:
     "Tahoe is not one market. It is a dozen, separated by a season, a ridgeline, or a state border — and knowing which is which is the whole job.",
+  // Two chapters, not three: §6 asks for "seasons/neighborhoods as evocative
+  // one-liners" (no fixed count), and the reselected cool imagery has one distinct
+  // North-Shore-water frame and one CA/NV-line frame — no golden-hour valley frame
+  // survives the single alpine grade (reviewer round-4 item 1). The ski-country
+  // areas (Olympic Valley, Alpine Meadows, Palisades, Northstar) remain claimed in
+  // the `areas` ribbon below and in the portfolio, so no geography is lost.
   chapters: [
     {
       img: "/media/place-lake.webp",
-      alt: "An aerial of a boat resting on the glassy turquoise water off Tahoe's North Shore, granite boulders beneath the surface.",
+      alt: "Sunlit turquoise shallows off Tahoe's North Shore, granite boulders resting clear beneath the surface.",
       kicker: "The North Shore",
       line: "Crystal Bay to Incline Village, where the water turns impossible blue and the best docks are never listed.",
-    },
-    {
-      img: "/media/place-valleys.webp",
-      alt: "Golden meadow and rustic fence below the granite face of Olympic Valley.",
-      kicker: "The Ski Valleys",
-      line: "Olympic Valley and Alpine Meadows — where the right home comes with a mountain in the window.",
     },
     {
       img: "/media/place-reno.webp",
@@ -227,8 +228,8 @@ export const channel = {
   // else on the page. Each links out to @tahoeprime; real video titles + IDs for
   // true click-to-play embeds come from the channel — see CONTENT_TODO.md.
   videos: [
-    { img: "/media/channel-1.webp", title: "The Latest Market Report", alt: "An overhead aerial of a snow-country ski run above Lake Tahoe — interim video thumbnail." },
-    { img: "/media/channel-2.webp", title: "The Season Ahead", alt: "Three friends walking a Tahoe pier toward moored boats on a still summer morning — interim video thumbnail." },
+    { img: "/media/channel-1.webp", title: "The Latest Market Report", alt: "A snow-domed overlook fringed with pines above the Donner high country — interim video thumbnail." },
+    { img: "/media/channel-2.webp", title: "The Season Ahead", alt: "An overhead aerial of a groomed ski run and lift line etched into alpine snow — interim video thumbnail." },
   ],
 };
 

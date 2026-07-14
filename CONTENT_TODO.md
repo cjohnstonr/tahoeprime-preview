@@ -31,13 +31,14 @@ does not apply, delete that object from `stats[]` (the grid reflows to 3-up).
 ## 2. Story / bio + portrait  — `src/content.ts` → `story`  ·  `public/media/story-portrait.webp`
 - **Bio prose** (`story.body`): evocative, non-factual copy (no checkable claim — the earlier
   "fifteen years" line was removed). Confirm or replace with Jovanah's real voice/background.
-- **Portrait image**: currently an **interim Tahoe pier frame** (`story-portrait.webp`). Replace
-  with a real editorial portrait of Jovanah (portrait orientation, ~900×1200 or larger).
+- **Portrait image**: currently an **interim Tahoe lake frame** (`story-portrait.webp` — a lone
+  paddleboarder on glassy water). Replace with a real editorial portrait of Jovanah (portrait
+  orientation, ~900×1200 or larger).
 
-## 3. ★ Portfolio / notable sales  — `src/content.ts` → `portfolio.items[]`  ·  `public/media/gallery-1..4.webp`
-**Highest-leverage asset (see banner above).** The four frames are honest interim *settings*
-(Tahoe water, a snow-country canyon, an Olympic Valley meadow, a lake pier) — the intro says so
-and asserts nothing about her business. Every area label is one of the nine verified service
+## 3. ★ Portfolio / notable sales  — `src/content.ts` → `portfolio.items[]`  ·  `public/media/gallery-1..3.webp`
+**Highest-leverage asset (see banner above).** The three frames are honest interim *settings*
+(a snow-country river canyon, a Donner Lake overlook, a Crystal Bay boat aerial) — the intro says
+so and asserts nothing about her business. Every area label is one of the nine verified service
 areas. Per real represented home, provide:
 - **Real listing/sold photography** of the home (replace `gallery-1..4.webp`).
 - **`area`** — the real neighborhood (must stay within the nine verified service areas).
@@ -58,7 +59,7 @@ areas. Per real represented home, provide:
 Equal Housing Opportunity mark and REALTOR® usage are already in place.
 
 ## 6. Contact details  — `src/content.ts` → `site.phone`, `site.phoneHref`, `site.email`
-- **Phone**: `(000) 000-0000` → real number; also update `phoneHref` (`tel:+1...`). Used in nav, contact, footer.
+- **Phone**: `(XXX) XXX-XXXX` → real number; also update `phoneHref` (`tel:+1...`). Used in nav, contact, footer.
 - **Email**: `email@tahoeprime.com` → real inbox. Used in contact + footer.
 
 ## 7. YouTube channel  — `src/content.ts` → `channel.videos[]`

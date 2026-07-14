@@ -5,13 +5,14 @@ export default function Credibility() {
   return (
     <section className="section-pad bg-ink text-snow">
       <div className="container-tp">
+        {/* Note reads as a deck under the title, tied in by a brass hairline —
+            round-4 item 6 (previously floated disconnected at top-right). */}
         <Reveal>
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <p className="eyebrow text-brass-bright">Track Record</p>
-              <h2 className="d-section mt-5 max-w-[16ch] text-snow">Proof before persuasion.</h2>
-            </div>
-            <p className="max-w-[30ch] text-sm leading-relaxed text-snow/55 md:text-right">
+          <div className="max-w-[46ch]">
+            <p className="eyebrow text-brass-bright">Track Record</p>
+            <h2 className="d-section mt-5 max-w-[16ch] text-snow">Proof before persuasion.</h2>
+            <div className="rule-brass mt-7" />
+            <p className="mt-5 max-w-[42ch] text-sm leading-relaxed text-snow/55">
               {statsNote}
             </p>
           </div>

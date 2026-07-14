@@ -50,13 +50,24 @@ export default function Place() {
           </div>
         </Reveal>
 
-        <StaggerGroup className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {place.chapters.slice(1).map((c) => (
-            <StaggerItem key={c.kicker}>
-              <PlaceCard c={c} />
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
+        {/* Two chapters read as two intentional cinematic bands; three or more fall
+            back to a lead + two-up grid. Guards against an orphaned half-width card
+            when the reselected imagery only supports two place frames (round-4). */}
+        {place.chapters.length === 2 ? (
+          <Reveal>
+            <div className="mt-6">
+              <PlaceCard c={place.chapters[1]} big />
+            </div>
+          </Reveal>
+        ) : (
+          <StaggerGroup className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
+            {place.chapters.slice(1).map((c) => (
+              <StaggerItem key={c.kicker}>
+                <PlaceCard c={c} />
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        )}
 
         <Reveal>
           <div className="mt-16 border-t border-[color:var(--line-snow)] pt-8">

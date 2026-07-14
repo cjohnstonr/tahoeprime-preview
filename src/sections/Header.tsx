@@ -36,7 +36,7 @@ export default function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled ? "bg-ink/85 backdrop-blur-md border-b border-[color:var(--line-snow)]" : "bg-transparent"
+        scrolled ? "bg-ink border-b border-[color:var(--line-snow)]" : "bg-transparent"
       }`}
     >
       {/* legibility scrim over the bright hero when transparent */}

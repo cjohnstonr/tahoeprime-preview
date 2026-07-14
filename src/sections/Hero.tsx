@@ -4,9 +4,12 @@ import { hero } from "../content";
 import { ArrowRight, ArrowDown } from "../lib/icons";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-// Subtle legibility halo so display text holds AA where it crosses the bright
-// mid-water band, without needing a scrim heavier than §4's 40% ceiling.
-const HERO_SHADOW = "0 1px 2px rgba(11,29,38,0.55), 0 2px 42px rgba(11,29,38,0.62)";
+// Legibility halo so display text (incl. the small brass eyebrow) holds AA where
+// it crosses the bright mid-water / horizon band, without a scrim heavier than
+// §4's 40% ceiling. Three ranges: crisp near shadow for small type, a mid halo,
+// and the soft far glow (reviewer round-4 item 2 — eyebrow faint over light sky).
+const HERO_SHADOW =
+  "0 1px 2px rgba(11,29,38,0.62), 0 1px 12px rgba(11,29,38,0.55), 0 2px 44px rgba(11,29,38,0.55)";
 
 export default function Hero() {
   const reduce = useReducedMotion();
@@ -64,10 +67,18 @@ export default function Hero() {
         <source src="/media/hero-1080.mp4" type="video/mp4" />
       </motion.video>
 
-      {/* Layer 3 — scrims (each <=40% per §4): a bottom-third wash plus a diagonal
-          bottom-left focus concentrated behind the text, so the video stays bright. */}
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/40 via-ink/26 to-ink/12" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-tr from-ink/40 via-ink/8 to-transparent" />
+      {/* Layer 3 — scrims (each peaks at 40% per §4): a bottom wash that stays dense
+          through the bottom ~30% (the whole text block, eyebrow included) then clears
+          the sky, plus a diagonal bottom-left focus. Redistributed in round-4 so the
+          eyebrow no longer floats faint over the bright horizon at 1440x900 (item 2). */}
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[linear-gradient(to_top,rgba(11,29,38,0.40)_0%,rgba(11,29,38,0.31)_30%,rgba(11,29,38,0.06)_58%,transparent_80%)]"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 bg-[linear-gradient(to_top_right,rgba(11,29,38,0.40),rgba(11,29,38,0.12)_46%,transparent_72%)]"
+      />
 
       {/* Layer 4 — content, anchored bottom-left (editorial) */}
       <div className="relative flex min-h-[100svh] flex-col justify-end pb-[clamp(3.5rem,9vh,6rem)] pt-28">

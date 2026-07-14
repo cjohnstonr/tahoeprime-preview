@@ -45,9 +45,10 @@ on `--shore` ≈ 4.7:1 ✓ (AA); `--snow` on `--ink` ≈ 15:1 ✓; `--snow-soft`
 body text on light (fails AA there) — only rules, small caps labels on dark, and large display accents.
 
 **Pacing:** alternate dark (`--ink`) and light (`--shore`/`--snow`) sections for cinematic rhythm:
-hero(video)→ credibility(ink)→ story(shore)→ proof(snow)→ voices(ink)→ place(ink imagery band)
-→ how(shore)→ channel(snow)→ contact(ink)→ footer(ink). No gradients except the hero's bottom
-scrim (black→transparent ≤40%).
+hero(video)→ credibility(ink)→ story(shore)→ proof(ink gallery)→ voices(shore)→ place(ink imagery
+band)→ how(shore)→ channel(snow)→ contact(ink)→ footer(ink). Proof sits on ink (round-4): the sold
+work reads as art on gallery walls, and it breaks the story→proof→voices three-light run on mobile
+into light→dark→light. No gradients except the hero's bottom scrim (black→transparent ≤40%).
 
 ## Space & motion
 
@@ -74,17 +75,38 @@ GRADE = eq=saturation=0.66:contrast=1.065:gamma=0.98,
 POST  = scale=<w>:-1:flags=lanczos, unsharp=5:5:0.5:5:5:0.0
 ```
 
-- `saturation=0.66` mutes the electric turquoise and the golden meadow toward a common alpine key.
+- `saturation=0.66` mutes the electric turquoise toward a common muted alpine key.
 - `colorbalance` puts a warm shadow / cool-highlight split on ALL frames — the unifier.
 - `curves` lifts blacks to 0.022 and pulls whites to 0.96 (a film-matte that tames blown/washed frames).
 - Verified via a montage of all final stills before wiring (reviewer round-3 method).
 
-**Frame selection** is deliberate, one distinct composition per slot (contact-sheet survey of the
-whole 28s master): every scene is used once except LAKE (hero wide + portrait single-paddleboarder
-crop) and MEADOW (two distinct fence angles). The story portrait implies a single presence and is
-never a portfolio scene. **Mobile hero** uses a portrait 9:16 crop (poster + video) from the 1920
-master, so it only upscales ~1.6× on a 390px phone instead of the ~2.3× of a landscape 720p source.
-Every `<img>` gets width/height (CLS <0.05), lazy below the fold, meaningful alt.
+**Frame selection — cool-alpine one-shoot (round-4, selection over correction).** A single grade
+chain cannot pull a golden-hour frame cool without breaking it, so every warm frame was *dropped,
+not corrected*: the golden Palisades meadow and the summer pier are gone from the site entirely, and
+the grade only ever sits on already-cool frames. Nine distinct compositions, chosen from a
+contact-sheet survey of the whole master:
+
+| Slot | Scene @ master ts | Crop |
+|---|---|---|
+| hero (poster + 1080 video) | LAKE boulder vista, boomerang ~1–4.5s | landscape, boulder bottom-left |
+| hero mobile (poster + 720 video) | same LAKE, re-anchored to boulder side | `crop=608:1080:0:0` of graded 1080 |
+| story-portrait | LAKE, misty single paddleboarder @1.0 | `crop=810:1080:510:0` (900×1200) |
+| place-lake (North Shore) | LAKE, abstract turquoise shallows @3.8 | `crop=1920:470:0:610` |
+| place-reno (Two States) | RENO city + snowcaps @14.5 | `crop=1920:740:0:120` |
+| gallery-1 (Northstar) | RIVER winter canyon @27.0 | full |
+| gallery-2 (Donner Lake) | DONNER lake-reveal @12.5 | full |
+| gallery-3 (Crystal Bay) | BOAT aerial on turquoise @23.5 | full |
+| channel-1 (Market Report) | DONNER dome + pines @9.5 | full |
+| channel-2 (Season Ahead) | SKI overhead lift line @18.3 | `crop=1536:864:200:120` |
+
+LAKE carries three distinct crops (vista / misty-single / abstract-shallows) and DONNER two
+(lake-reveal vs dome-and-pines — same high country, different subject, the one intentional echo);
+every other scene is used once. Place is two chapters, not three — no golden valley frame survives
+the grade, and the ski-country areas stay claimed in the areas ribbon + portfolio. **Mobile hero**
+is re-anchored to the boulder/snowcap side so the upper third carries crisp peaks instead of empty
+sky (round-4 item 3), cropped from the already-graded 1080 boomerang (no double-grade), ~1.6× upscale
+on a 390px phone. Verified before wiring via a 3×3 montage of all nine shipping stills: one cool
+family, zero true near-dups. Every `<img>` gets width/height (CLS <0.05), lazy below the fold, alt.
 
 ## Token tuning recorded
 

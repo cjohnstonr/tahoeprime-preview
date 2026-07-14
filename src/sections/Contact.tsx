@@ -37,7 +37,7 @@ export default function Contact() {
           {/* Invitation */}
           <Reveal>
             <p className="eyebrow text-brass-bright">{contact.eyebrow}</p>
-            <h2 className="d-section mt-6 max-w-[18ch] text-snow">{contact.title}</h2>
+            <h2 className="d-section mt-6 max-w-[18ch] text-snow [text-wrap:balance]">{contact.title}</h2>
             <p className="lead mt-7 max-w-[42ch] text-snow/70">{contact.support}</p>
 
             <div className="mt-11 space-y-4">

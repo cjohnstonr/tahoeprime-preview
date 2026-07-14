@@ -2,14 +2,17 @@ import { portfolio } from "../content";
 import { Reveal, StaggerGroup, StaggerItem } from "../lib/motion";
 
 export default function Portfolio() {
+  // Dark "gallery wall" — proof shown as art on ink (§7.4), and the switch to dark
+  // also breaks the Story→Proof→Voices three-light run on mobile into light→dark→light
+  // (reviewer round-4 item 8).
   return (
-    <section id="portfolio" className="section-pad scroll-mt-24 bg-snow text-granite">
+    <section id="portfolio" className="section-pad scroll-mt-24 bg-ink text-snow">
       <div className="container-tp">
         <Reveal>
           <div className="max-w-[52ch]">
-            <p className="eyebrow text-alpine">{portfolio.eyebrow}</p>
-            <h2 className="d-section mt-6 text-ink">{portfolio.title}</h2>
-            <p className="lead mt-6 text-granite-soft">{portfolio.intro}</p>
+            <p className="eyebrow text-brass-bright">{portfolio.eyebrow}</p>
+            <h2 className="d-section mt-6 text-snow">{portfolio.title}</h2>
+            <p className="lead mt-6 text-snow/65">{portfolio.intro}</p>
           </div>
         </Reveal>
 
@@ -23,7 +26,7 @@ export default function Portfolio() {
             return (
               <StaggerItem key={i} className={col}>
                 <figure className="group">
-                  <div className="overflow-hidden bg-shore-2">
+                  <div className="overflow-hidden bg-ink-2">
                     <img
                       src={it.img}
                       alt={it.alt}
@@ -33,14 +36,14 @@ export default function Portfolio() {
                       className={`w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] ${aspect}`}
                     />
                   </div>
-                  <figcaption className="mt-5 border-t border-[color:var(--line-ink)] pt-4">
+                  <figcaption className="mt-5 border-t border-[color:var(--line-snow)] pt-4">
                     <div className="flex items-baseline justify-between gap-4">
-                      <h3 className="font-display text-[1.4rem] leading-tight text-ink" style={{ fontWeight: 440 }}>
+                      <h3 className="font-display text-[1.4rem] leading-tight text-snow" style={{ fontWeight: 440 }}>
                         {it.area}
                       </h3>
-                      <span className="eyebrow whitespace-nowrap text-brass">Interim setting</span>
+                      <span className="eyebrow whitespace-nowrap text-brass-bright">Interim setting</span>
                     </div>
-                    <div className="mt-2 text-sm tracking-wide text-granite-soft">{it.meta}</div>
+                    <div className="mt-2 text-sm tracking-wide text-snow/55">{it.meta}</div>
                   </figcaption>
                 </figure>
               </StaggerItem>
