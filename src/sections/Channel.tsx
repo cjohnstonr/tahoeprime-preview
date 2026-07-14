@@ -1,6 +1,7 @@
 import { channel, site } from "../content";
 import { Reveal, StaggerGroup, StaggerItem } from "../lib/motion";
 import { Play, YouTube, ArrowRight } from "../lib/icons";
+import { noWidow } from "../lib/text";
 
 // Tail pacing (reviewer round-6 item 1): the section BACKGROUND is light (--snow,
 // distinct from How's --shore) so the page does not close on three ink sections in
@@ -66,8 +67,15 @@ export default function Channel() {
                   </span>
                   <div className="absolute inset-x-0 bottom-0 p-6 md:p-7">
                     <p className="eyebrow text-brass-bright">{site.brand}</p>
-                    <h3 className="mt-2 max-w-[24ch] font-display text-[1.45rem] leading-tight text-snow" style={{ fontWeight: 470 }}>
-                      {v.title}
+                    {/* balance evens the rag and noWidow binds the final two words, so a long
+                        verbatim episode title can't strand one word on its own row at 390px
+                        (§11 Gate 8 is judged at BOTH breakpoints). The aria-label above uses the
+                        RAW v.title, so assistive tech still gets the plain verbatim string. */}
+                    <h3
+                      className="mt-2 max-w-[26ch] font-display text-[1.34rem] leading-tight text-snow [text-wrap:balance] md:text-[1.45rem]"
+                      style={{ fontWeight: 470 }}
+                    >
+                      {noWidow(v.title)}
                     </h3>
                   </div>
                 </div>

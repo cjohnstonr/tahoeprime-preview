@@ -4,38 +4,45 @@ import { Reveal, StaggerGroup, StaggerItem, CountUp } from "../lib/motion";
 export default function Credibility() {
   return (
     <section className="section-pad bg-ink text-snow">
-      {/* Narrative left, numbers right as a 2x2 with the right column dropped off-axis
-          (§4 "numbers set off-axis"). Fills the formerly-empty upper-right quadrant and
-          lifts the figures out of the bottom-weighted row — reviewer round-6 item 5. The
-          note stays a deck under the title, tied in by the brass hairline (round-4). */}
       <div className="container-tp">
-        {/* items-stretch + the narrative column centering vertically closes the empty
-            lower-left field the off-axis stat grid used to leave: the eyebrow/title/rule/
-            note cluster sits centered against the taller staggered numbers rather than
-            clinging to the top (desktop only; mobile stacks normally). */}
-        <div className="grid gap-x-10 gap-y-14 md:grid-cols-12 md:items-stretch">
-          <Reveal className="md:col-span-4 md:flex md:h-full md:flex-col md:justify-center">
-            <p className="eyebrow text-brass-bright">Track Record</p>
-            <h2 className="d-section mt-5 max-w-[14ch] text-snow">Proof before persuasion.</h2>
-            <div className="rule-brass mt-7" />
-            <p className="mt-5 max-w-[36ch] text-sm leading-relaxed text-snow/55">
+        {/* Full-width two-column header (title left, note right at baseline) — the same
+            treatment as Portfolio/Place, so the section headers read as one system — then the
+            four figures as ONE full-width row beneath a brass rule.
+            WHY not the old narrative-beside-a-2x2: parking a narrow text column next to a 2x2
+            block left the lower-left of a 1440 band empty and made the numbers read as
+            "placed" rather than composed. A single row across the canvas gives the eye a
+            baseline to travel, and §4's "numbers set off-axis" is carried by dropping the
+            alternate columns instead of an arbitrary stagger inside a 2x2. Mobile keeps 2x2. */}
+        <Reveal>
+          <div className="grid gap-x-12 gap-y-5 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-6">
+              <p className="eyebrow text-brass-bright">Track Record</p>
+              <h2 className="d-section mt-5 max-w-[14ch] text-snow">Proof before persuasion.</h2>
+            </div>
+            <p className="max-w-[44ch] text-sm leading-relaxed text-snow/55 md:col-span-5 md:col-start-8 md:pb-1.5">
               {statsNote}
             </p>
-          </Reveal>
+          </div>
+        </Reveal>
 
-          <StaggerGroup className="grid grid-cols-2 gap-x-10 gap-y-14 md:col-span-7 md:col-start-6">
-            {stats.map((s, i) => (
-              <StaggerItem key={s.label} className={i % 2 === 1 ? "md:mt-16" : ""}>
-                <div className="rule-brass mb-6" />
-                <div className="d-stat flex items-baseline text-snow">
-                  <CountUp value={s.value} />
-                  {s.suffix && <span className="ml-0.5 text-brass-bright" style={{ fontSize: "0.42em" }}>{s.suffix}</span>}
-                </div>
-                <div className="eyebrow mt-5 text-snow/55">{s.label}</div>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
-        </div>
+        <StaggerGroup className="mt-14 grid grid-cols-2 gap-x-8 gap-y-14 md:mt-20 md:grid-cols-4 md:gap-x-10">
+          {stats.map((s, i) => (
+            // Alternate columns drop to sit off-axis (§4). On mobile the same rule staggers
+            // the right-hand column of the 2x2 so the phone gets the editorial break too.
+            <StaggerItem key={s.label} className={i % 2 === 1 ? "mt-10 md:mt-0 md:pt-16" : ""}>
+              <div className="rule-brass mb-6" />
+              <div className="d-stat flex items-baseline text-snow">
+                <CountUp value={s.value} />
+                {s.suffix && (
+                  <span className="ml-0.5 text-brass-bright" style={{ fontSize: "0.42em" }}>
+                    {s.suffix}
+                  </span>
+                )}
+              </div>
+              <div className="eyebrow mt-5 text-snow/55">{s.label}</div>
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
       </div>
     </section>
   );

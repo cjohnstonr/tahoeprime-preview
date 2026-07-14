@@ -83,9 +83,15 @@ export const story = {
 
 /**
  * Proof gallery (§7.4). Real sold homes with her own listing photography (dossier:
- * "Tahoe Transactions"), self-hosted as graded WebP. Captions carry address · city ·
- * price · specs only — the represented side is NOT published per listing, so it is
- * never claimed. Photos are gently graded to sit in the family while staying true.
+ * "Tahoe Transactions"), self-hosted as graded WebP.
+ *
+ * CAPTION GRAMMAR — deliberately address · city/state · price, nothing more. §7.4 asks for
+ * "minimal captions (address · sold price · represented)":
+ *  - bd/ba/sq ft was REMOVED — those are real facts, but listing-portal grammar is the one
+ *    thing that pulled this section toward the §3 litmus ("could this be any realtor's
+ *    site?"). Minimal reads as a gallery label; specs read as an MLS row. Do not re-add.
+ *  - "represented" (buyer/seller side) is NOT published per listing in the dossier, so it is
+ *    never claimed — §8 integrity outranks §7.4's caption ideal. Do not infer it.
  */
 export const portfolio = {
   eyebrow: "Selected Representation",
@@ -97,35 +103,35 @@ export const portfolio = {
       img: "/media/gallery-1.webp",
       alt: "11287 Skislope Way, Truckee — a sold four-bedroom mountain home framed by tall pines.",
       area: "11287 Skislope Way",
-      meta: "Truckee, CA · $1,699,000 · 4 bd · 4 ba · 3,016 sq ft",
+      meta: "Truckee, CA · $1,699,000",
       span: "wide",
     },
     {
       img: "/media/gallery-2.webp",
       alt: "843 Tanager Street, Incline Village — a sold three-bedroom wood-sided home set among the trees on Tahoe’s Nevada side.",
       area: "843 Tanager Street",
-      meta: "Incline Village, NV · $1,675,000 · 3 bd · 3 ba · 2,116 sq ft",
+      meta: "Incline Village, NV · $1,675,000",
       span: "tall",
     },
     {
       img: "/media/gallery-3.webp",
       alt: "10449 Eastbourne Court, Truckee — a sold four-bedroom home with a covered porch above a broad lawn.",
       area: "10449 Eastbourne Court",
-      meta: "Truckee, CA · $1,610,000 · 4 bd · 2 ba · 2,253 sq ft",
+      meta: "Truckee, CA · $1,610,000",
       span: "wide",
     },
     {
       img: "/media/gallery-4.webp",
       alt: "4465 North Ridge Drive, Carnelian Bay — a sold four-bedroom home glowing at dusk among tall Tahoe pines.",
       area: "4465 North Ridge Drive",
-      meta: "Carnelian Bay, CA · $1,555,000 · 4 bd · 3 ba · 2,476 sq ft",
+      meta: "Carnelian Bay, CA · $1,555,000",
       span: "tall",
     },
     {
       img: "/media/gallery-5.webp",
       alt: "201 Shirley Canyon Road #702 at Palisades Tahoe Lodge, Olympic Valley — a sold two-bedroom residence beneath the Palisades.",
       area: "201 Shirley Canyon Rd #702",
-      meta: "Olympic Valley, CA · $1,525,000 · 2 bd · 2 ba · 1,118 sq ft",
+      meta: "Olympic Valley, CA · $1,525,000",
       span: "full",
     },
   ],
@@ -173,13 +179,13 @@ export const place = {
       img: "/media/place-lake.webp",
       alt: "Sunlit turquoise shallows off Tahoe's North Shore, granite boulders resting clear beneath the surface.",
       kicker: "The North Shore",
-      line: "Crystal Bay to Incline Village, where the water turns impossible blue and the best docks are never listed.",
+      line: "Crystal Bay to Incline Village, where the water turns impossible blue and the best docks are never listed.",
     },
     {
       img: "/media/place-reno.webp",
       alt: "Snow-covered alpine peaks along the California–Nevada state line — the range that divides the two states.",
       kicker: "Two States",
-      line: "Licensed in California and Nevada, because on this lake the state line is a strategy, not a border.",
+      line: "Licensed in California and Nevada, because on this lake the state line is a strategy, not a border.",
     },
   ],
   areas: [

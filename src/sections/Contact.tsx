@@ -2,6 +2,7 @@ import { useRef, useState, type FormEvent } from "react";
 import { contact, site, socials } from "../content";
 import { Reveal } from "../lib/motion";
 import { Phone, Mail, ArrowRight, socialIcon } from "../lib/icons";
+import { noWidow } from "../lib/text";
 
 // Static-friendly submit: composes a mailto to site.email, which is her REAL published inbox
 // (jovanah@tahoeprime.com, per research/verified_facts.md) — not a placeholder, do not "fix" it.
@@ -46,7 +47,7 @@ export default function Contact() {
           {/* Invitation */}
           <Reveal>
             <p className="eyebrow text-brass-bright">{contact.eyebrow}</p>
-            <h2 className="d-section mt-6 max-w-[18ch] text-snow [text-wrap:balance]">{contact.title}</h2>
+            <h2 className="d-section mt-6 max-w-[18ch] text-snow [text-wrap:balance]">{noWidow(contact.title)}</h2>
             <p className="lead mt-7 max-w-[42ch] text-snow/70">{contact.support}</p>
 
             <div className="mt-11 space-y-4">
@@ -60,14 +61,16 @@ export default function Contact() {
               </a>
             </div>
 
-            {/* -mx-3 offsets the padding so icons align to the edge; p-3 gives a
-                44x44 tap target around each 20px glyph (reviewer item 8). */}
-            <div className="mt-8 -mx-3 flex items-center text-snow/55">
+            {/* -mx-3 offsets the padding so icons align to the edge; the 44x44 link is the
+                tap target. Glyphs sit at 1.4rem/snow-70 (not 1.25rem/snow-55): these thin
+                monoline marks were the faintest, smallest thing on the phone, and this is the
+                closer — the mark has to look placed, not inherited. Do not shrink below 1.4rem. */}
+            <div className="mt-8 -mx-3 flex items-center text-snow/70">
               {socials.map((s) => {
                 const Icon = socialIcon[s.label as keyof typeof socialIcon];
                 return (
                   <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} className="inline-flex h-11 w-11 items-center justify-center hover:text-brass-bright transition-colors">
-                    <Icon className="h-5 w-5" />
+                    <Icon className="h-[1.4rem] w-[1.4rem]" />
                   </a>
                 );
               })}

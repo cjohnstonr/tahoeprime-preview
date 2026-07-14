@@ -1,6 +1,7 @@
 import { story } from "../content";
 import { Reveal } from "../lib/motion";
 import { Quote } from "../lib/icons";
+import { noWidow } from "../lib/text";
 
 export default function Story() {
   // Explicit two-row grid on desktop so the three blocks place independently of DOM
@@ -38,7 +39,7 @@ export default function Story() {
           <div className="md:col-span-6 md:col-start-7 md:row-span-2 md:py-2">
             <Reveal>
               <p className="eyebrow text-alpine">{story.eyebrow}</p>
-              <h2 className="d-section mt-6 max-w-[18ch] text-ink">{story.title}</h2>
+              <h2 className="d-section mt-6 max-w-[18ch] text-ink">{noWidow(story.title)}</h2>
             </Reveal>
 
             <div className="mt-9 space-y-6 text-[1.02rem] leading-relaxed text-granite body-measure">
@@ -52,7 +53,7 @@ export default function Story() {
             <Reveal>
               <blockquote className="mt-12 border-l border-brass/40 pl-7">
                 <Quote className="mb-4 h-6 w-9 text-brass" />
-                <p className="d-quote text-ink">{story.pullquote}</p>
+                <p className="d-quote text-ink">{noWidow(story.pullquote)}</p>
               </blockquote>
             </Reveal>
           </div>

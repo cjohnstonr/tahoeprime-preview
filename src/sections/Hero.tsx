@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { hero } from "../content";
 import { ArrowRight, ArrowDown } from "../lib/icons";
+import { noWidow } from "../lib/text";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 // Legibility halo so display text (incl. the small brass eyebrow) holds AA where
@@ -97,7 +98,7 @@ export default function Hero() {
             {hero.eyebrow}
           </motion.p>
           <motion.h1 className="d-hero mt-6 max-w-[15ch] text-snow" style={{ textShadow: HERO_SHADOW }} animate={line(1)}>
-            {hero.headline}
+            {noWidow(hero.headline)}
           </motion.h1>
           <motion.p className="lead mt-7 max-w-[44ch] text-snow/90" style={{ textShadow: HERO_SHADOW }} animate={line(2)}>
             {hero.support}
