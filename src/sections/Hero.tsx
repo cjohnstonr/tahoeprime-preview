@@ -67,23 +67,31 @@ export default function Hero() {
         <source src="/media/hero-1080.mp4" type="video/mp4" />
       </motion.video>
 
-      {/* Layer 3 — scrims (each peaks at 40% per §4): a bottom wash that stays dense
-          through the bottom ~30% (the whole text block, eyebrow included) then clears
-          the sky, plus a diagonal bottom-left focus. Redistributed in round-4 so the
-          eyebrow no longer floats faint over the bright horizon at 1440x900 (item 2). */}
+      {/* Layer 3 — scrims. Two jobs, split so the water stays bright:
+          (A) a full-bleed bottom wash capped at 40% (§4) that keeps the overall image
+              luminous — it only lifts the very bottom.
+          (B) a FOCUSED text-column scrim over the left ~66% (feathered on its right
+              edge so the right-hand water vista is untouched), dense enough that the
+              white eyebrow clears 4.5:1 against the bright snowcap horizon it crosses
+              at 1440x900. The eyebrow rides high in a tall content block, so a bottom-
+              third wash can't reach it — this column reaches it without muddying the
+              whole frame (reviewer round-5 item 1, verified by measure_eyebrow_contrast). */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-[linear-gradient(to_top,rgba(11,29,38,0.40)_0%,rgba(11,29,38,0.31)_30%,rgba(11,29,38,0.06)_58%,transparent_80%)]"
+        className="absolute inset-0 bg-[linear-gradient(to_top,rgba(11,29,38,0.36)_0%,rgba(11,29,38,0.12)_42%,transparent_72%)]"
       />
       <div
         aria-hidden
-        className="absolute inset-0 bg-[linear-gradient(to_top_right,rgba(11,29,38,0.40),rgba(11,29,38,0.12)_46%,transparent_72%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(66%_90%_at_15%_50%,rgba(11,29,38,0.88)_0%,rgba(11,29,38,0.58)_36%,rgba(11,29,38,0.16)_60%,transparent_78%)]"
       />
 
       {/* Layer 4 — content, anchored bottom-left (editorial) */}
       <div className="relative flex min-h-[100svh] flex-col justify-end pb-[clamp(3.5rem,9vh,6rem)] pt-28">
         <div className="container-tp text-snow">
-          <motion.p className="eyebrow text-brass-bright" style={{ textShadow: HERO_SHADOW }} animate={line(0)}>
+          {/* White on desktop for luminance over the bright horizon (measured ≥4.5:1,
+              round-5 item 1); brass retained on mobile, where it already passes over
+              the darker turquoise it crosses. */}
+          <motion.p className="eyebrow w-fit text-brass-bright md:text-snow" style={{ textShadow: HERO_SHADOW }} animate={line(0)}>
             {hero.eyebrow}
           </motion.p>
           <motion.h1 className="d-hero mt-6 max-w-[15ch] text-snow" style={{ textShadow: HERO_SHADOW }} animate={line(1)}>

@@ -28,9 +28,25 @@ export default function Story() {
               </figure>
             </Reveal>
             <Reveal>
-              <div className="mt-10 md:mt-auto md:pt-10">
-                <div className="d-sig text-[1.7rem] text-ink">{story.signName}</div>
-                <div className="eyebrow mt-2 text-granite-soft">{story.signRole}</div>
+              {/* Letter-style sign-off (§7.3): the first name set large in Fraunces
+                  italic reads as a signature closing the first-person story; the typed
+                  name + credential sit beneath it. mt-auto anchors it to the column
+                  bottom so it balances the tall right column instead of leaving dead
+                  space below the role line (reviewer round-5 item 5). No new font
+                  family — Fraunces italic only (§4 two-family cap). */}
+              <div className="mt-12 md:mt-auto md:pt-12">
+                <div className="d-sig text-ink leading-[0.9] text-[clamp(3.1rem,6vw,4.4rem)]" style={{ fontWeight: 340 }}>
+                  {story.signName.split(" ")[0]}
+                </div>
+                <div className="mt-5 flex items-center gap-3">
+                  <span aria-hidden className="h-px w-8 bg-brass" />
+                  <div>
+                    <div className="font-display text-[1.05rem] leading-tight text-ink" style={{ fontWeight: 470 }}>
+                      {story.signName}
+                    </div>
+                    <div className="eyebrow mt-1 text-granite-soft">{story.signRole}</div>
+                  </div>
+                </div>
               </div>
             </Reveal>
           </div>

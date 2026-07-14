@@ -46,9 +46,14 @@ body text on light (fails AA there) — only rules, small caps labels on dark, a
 
 **Pacing:** alternate dark (`--ink`) and light (`--shore`/`--snow`) sections for cinematic rhythm:
 hero(video)→ credibility(ink)→ story(shore)→ proof(ink gallery)→ voices(shore)→ place(ink imagery
-band)→ how(shore)→ channel(snow)→ contact(ink)→ footer(ink). Proof sits on ink (round-4): the sold
-work reads as art on gallery walls, and it breaks the story→proof→voices three-light run on mobile
-into light→dark→light. No gradients except the hero's bottom scrim (black→transparent ≤40%).
+band)→ how(shore)→ channel(ink)→ contact(ink)→ footer(ink). Proof went to ink (round-4) and the
+channel band went to ink (round-5): the sold work reads as art on gallery walls, the market-
+intelligence band gains cinema, and together they remove the story→proof→voices three-light run
+(→ light→dark→light) AND the how→channel two-light run — the page now closes on a deliberate dark
+finale (channel→contact→footer, three distinct sections). Gradients: the hero's full-bleed bottom
+wash stays ≤40% (keeps the image bright, §4), plus a focused radial vignette behind the hero copy
+that peaks higher locally — a text-legibility scrim, not an image wash — so the white eyebrow clears
+a measured 4.5:1 over the bright horizon (see the hero-eyebrow note below).
 
 ## Space & motion
 
@@ -92,7 +97,7 @@ contact-sheet survey of the whole master:
 | hero mobile (poster + 720 video) | same LAKE, re-anchored to boulder side | `crop=608:1080:0:0` of graded 1080 |
 | story-portrait | LAKE, misty single paddleboarder @1.0 | `crop=810:1080:510:0` (900×1200) |
 | place-lake (North Shore) | LAKE, abstract turquoise shallows @3.8 | `crop=1920:470:0:610` |
-| place-reno (Two States) | RENO city + snowcaps @14.5 | `crop=1920:740:0:120` |
+| place-reno (Two States) | RENO snowcapped peaks @14.5 (round-5: cropped off the city — urban diluted the alpine register) | `crop=1920:440:0:120` |
 | gallery-1 (Northstar) | RIVER winter canyon @27.0 | full |
 | gallery-2 (Donner Lake) | DONNER lake-reveal @12.5 | full |
 | gallery-3 (Crystal Bay) | BOAT aerial on turquoise @23.5 | full |
@@ -107,6 +112,47 @@ is re-anchored to the boulder/snowcap side so the upper third carries crisp peak
 sky (round-4 item 3), cropped from the already-graded 1080 boomerang (no double-grade), ~1.6× upscale
 on a 390px phone. Verified before wiring via a 3×3 montage of all nine shipping stills: one cool
 family, zero true near-dups. Every `<img>` gets width/height (CLS <0.05), lazy below the fold, alt.
+
+## Per-image saturation equalization (round-5, measured)
+
+The single grade chain unifies contrast/curves/color-balance, but SATAVG (mean saturation) still ran
+4.2–29.3 across the set — the turquoise-water aerials read *electric* next to the muted snow/forest
+frames. Fix (reviewer round-5 item 2): measure every shipping image's SATAVG
+(`ffprobe -f lavfi -i "movie=<f>,format=rgb24,signalstats" -show_entries frame_tags=lavfi.signalstats.SATAVG`),
+then bake a per-image `eq=saturation=<m>` on top of the grade so every image lands within ±15% of the
+family median. Turquoise came DOWN to muted-but-still-blue (the electric fix); near-greyscale
+snow/forest went UP only as far as looks natural; the river was capped so its teal ribbon never
+re-electrifies (a full boost would recreate the very problem). Result: spread collapsed from a
+25.1-point range to 4.7 — 11.97–15.22, median 13.98, ±15% band 11.88–16.07 — **all ten in band**.
+
+| image | before | ×sat | after |
+|---|---|---|---|
+| hero-poster.jpg | 29.31 | 0.52 | 15.19 |
+| gallery-3 (Crystal Bay boat) | 20.34 | 0.70 | 15.22 |
+| place-lake (shallows) | 26.54 | 0.55 | 14.88 |
+| story-portrait | 28.11 | 0.52 | 14.61 |
+| place-reno (alpine peaks) | 14.79¹ | 0.95 | 14.03 |
+| gallery-2 (Donner) | 9.91 | 1.35 | 13.92 |
+| channel-1 (Donner) | 9.92 | 1.35 | 13.75 |
+| channel-2 (ski) | 4.23 | 2.90 | 12.69 |
+| hero-poster-mobile.jpg | 21.61 | 0.56 | 12.23 |
+| gallery-1 (Northstar river) | 5.08 | 2.25 | 11.97 |
+
+¹ the new alpine-peaks frame (round-5 item 3), measured fresh at base grade. Hero videos (1080/720)
+carry the same ×0.52 / ×0.55 so the fade-in matches the poster. Verified by measurement AND by a 5×2
+montage read before wiring — one muted alpine shoot, no electric outlier.
+
+## Hero eyebrow contrast (round-5, measured ≥4.5:1)
+
+The desktop eyebrow "LAKE TAHOE · CALIFORNIA & NEVADA" crosses the bright snowcap horizon, where a
+brass mark cannot clear WCAG 4.5:1 at any §4-legal scrim. Fix (reviewer round-5 item 1): white on
+desktop (`md:text-snow`; brass kept on mobile, where it passes over the darker turquoise it crosses)
++ a focused radial vignette behind the copy (peaks locally, blends to transparent, leaves the
+right-hand vista bright — a text-legibility scrim, not an image wash). The eyebrow `<p>` is `w-fit`
+so its box matches the glyphs; a full-width `<p>` box made a naive sampler read bright water far to
+the right of the text. Measured by `tools/measure_eyebrow_contrast.mjs` (hides the ink, samples the
+rendered background, computes WCAG contrast vs the palest pixels): **5.73:1 vs the p99-palest pixel,
+5.26:1 vs the single brightest pixel, 7.61:1 mean** — PASS.
 
 ## Token tuning recorded
 

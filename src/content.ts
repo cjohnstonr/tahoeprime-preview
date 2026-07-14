@@ -171,7 +171,7 @@ export const place = {
     },
     {
       img: "/media/place-reno.webp",
-      alt: "A wintry city basin at the California–Nevada state line beneath snow-dusted peaks.",
+      alt: "Snow-covered alpine peaks along the California–Nevada state line — the range that divides the two states.",
       kicker: "Two States",
       line: "Licensed in California and Nevada, because on this lake the state line is a strategy, not a border.",
     },
