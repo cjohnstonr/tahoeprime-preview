@@ -78,7 +78,7 @@ export default function Place() {
 
         <Reveal>
           <div className="mt-16 border-t border-[color:var(--line-snow)] pt-8">
-            <p className="eyebrow mb-5 text-snow/45">Where she works</p>
+            <p className="eyebrow mb-5 text-snow/55">Where she works</p>
             <ul className="area-ribbon text-snow/80">
               {place.areas.map((a) => (
                 <li key={a} className="font-display text-[1.05rem] tracking-tight">{a}</li>

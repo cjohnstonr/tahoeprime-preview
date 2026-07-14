@@ -31,7 +31,7 @@ export default function Footer() {
 
           {/* Explore */}
           <nav aria-label="Footer" className="md:col-span-3">
-            <p className="eyebrow text-snow/40">Explore</p>
+            <p className="eyebrow text-snow/55">Explore</p>
             <ul className="mt-5 space-y-3">
               {nav.map((n) => (
                 <li key={n.href}>
@@ -47,11 +47,11 @@ export default function Footer() {
               Rendered as whole strings (not a dt/dd split) so the exact pipe-delimited
               regulatory disclosure survives intact; see content.ts footer + dossier. */}
           <div className="md:col-span-4">
-            <p className="eyebrow text-snow/40">Brokerage &amp; Licensing</p>
+            <p className="eyebrow text-snow/55">Brokerage &amp; Licensing</p>
             <div className="mt-5 space-y-2.5 text-sm leading-relaxed text-snow/70">
               <p className="tabular-nums">{footer.agentLicense}</p>
               <p className="tabular-nums">{footer.brokerageLicense}</p>
-              <p className="text-snow/45">{footer.office}</p>
+              <p className="text-snow/55">{footer.office}</p>
             </div>
             <div className="mt-6 flex items-center gap-3 text-snow/55">
               <EqualHousing className="h-7 w-7 shrink-0 text-snow/70" />
@@ -60,7 +60,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-[color:var(--line-snow)] pt-7 text-xs text-snow/45 md:flex-row md:items-center md:justify-between">
+        <div className="mt-14 flex flex-col gap-3 border-t border-[color:var(--line-snow)] pt-7 text-xs text-snow/55 md:flex-row md:items-center md:justify-between">
           <p>
             © {year} {footer.wordmark} · {site.agent}, REALTOR<span className="align-super text-[0.7em]">®</span>
           </p>
