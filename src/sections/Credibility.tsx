@@ -4,32 +4,34 @@ import { Reveal, StaggerGroup, StaggerItem, CountUp } from "../lib/motion";
 export default function Credibility() {
   return (
     <section className="section-pad bg-ink text-snow">
+      {/* Narrative left, numbers right as a 2x2 with the right column dropped off-axis
+          (§4 "numbers set off-axis"). Fills the formerly-empty upper-right quadrant and
+          lifts the figures out of the bottom-weighted row — reviewer round-6 item 5. The
+          note stays a deck under the title, tied in by the brass hairline (round-4). */}
       <div className="container-tp">
-        {/* Note reads as a deck under the title, tied in by a brass hairline —
-            round-4 item 6 (previously floated disconnected at top-right). */}
-        <Reveal>
-          <div className="max-w-[46ch]">
+        <div className="grid gap-x-10 gap-y-14 md:grid-cols-12 md:items-start">
+          <Reveal className="md:col-span-4">
             <p className="eyebrow text-brass-bright">Track Record</p>
-            <h2 className="d-section mt-5 max-w-[16ch] text-snow">Proof before persuasion.</h2>
+            <h2 className="d-section mt-5 max-w-[14ch] text-snow">Proof before persuasion.</h2>
             <div className="rule-brass mt-7" />
-            <p className="mt-5 max-w-[42ch] text-sm leading-relaxed text-snow/55">
+            <p className="mt-5 max-w-[36ch] text-sm leading-relaxed text-snow/55">
               {statsNote}
             </p>
-          </div>
-        </Reveal>
+          </Reveal>
 
-        <StaggerGroup className="mt-14 grid grid-cols-2 gap-x-8 gap-y-12 md:mt-20 md:grid-cols-4">
-          {stats.map((s) => (
-            <StaggerItem key={s.label}>
-              <div className="rule-brass mb-6" />
-              <div className="d-stat flex items-baseline text-snow">
-                <CountUp value={s.value} />
-                {s.suffix && <span className="ml-0.5 text-brass-bright" style={{ fontSize: "0.42em" }}>{s.suffix}</span>}
-              </div>
-              <div className="eyebrow mt-5 text-snow/55">{s.label}</div>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
+          <StaggerGroup className="grid grid-cols-2 gap-x-10 gap-y-14 md:col-span-7 md:col-start-6">
+            {stats.map((s, i) => (
+              <StaggerItem key={s.label} className={i % 2 === 1 ? "md:mt-16" : ""}>
+                <div className="rule-brass mb-6" />
+                <div className="d-stat flex items-baseline text-snow">
+                  <CountUp value={s.value} />
+                  {s.suffix && <span className="ml-0.5 text-brass-bright" style={{ fontSize: "0.42em" }}>{s.suffix}</span>}
+                </div>
+                <div className="eyebrow mt-5 text-snow/55">{s.label}</div>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        </div>
       </div>
     </section>
   );

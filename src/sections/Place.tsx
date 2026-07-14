@@ -16,14 +16,21 @@ function PlaceCard({ c, big }: { c: Chapter; big?: boolean }) {
           big ? "aspect-[4/5] md:aspect-[21/9]" : "aspect-[4/5]"
         }`}
       />
+      {/* Big-band scrim stays dense through the bottom ~24% (the whole caption) so the
+          kicker + line hold over a bright frame like the Carson Range snowfield, then
+          clears the imagery above — reviewer round-6 item 2 (measured). */}
       <div
         aria-hidden
-        className={`absolute inset-0 bg-gradient-to-t to-transparent ${
-          big ? "from-ink/85 via-ink/15" : "from-ink/95 via-ink/45"
+        className={`absolute inset-0 to-transparent ${
+          big
+            ? "bg-[linear-gradient(to_top,rgba(11,29,38,0.9)_0%,rgba(11,29,38,0.66)_40%,rgba(11,29,38,0.2)_60%,transparent_84%)]"
+            : "bg-gradient-to-t from-ink/95 via-ink/45"
         }`}
       />
       <figcaption className={`absolute inset-x-0 bottom-0 ${big ? "p-7 md:p-10" : "p-6"}`}>
-        <p className="eyebrow text-brass-bright">{c.kicker}</p>
+        {/* w-fit so the box matches the glyphs; white on desktop for luminance over a
+            bright band (brass can't clear 4.5:1 there), brass kept on mobile. */}
+        <p className="eyebrow w-fit text-brass-bright md:text-snow">{c.kicker}</p>
         <p className={`mt-3 max-w-[34ch] text-snow ${big ? "d-quote" : "font-display text-[1.25rem] leading-snug"}`}>
           {c.line}
         </p>

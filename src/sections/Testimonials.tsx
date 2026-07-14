@@ -19,14 +19,14 @@ export default function Testimonials() {
         </Reveal>
 
         {/* Two columns; each anchored by a brass hairline + a client-context slot.
-            text-wrap:balance evens the serif rag so the quote reads composed at 390px
-            (reviewer item 7). */}
+            Rag control (balance + hyphens:none) lives in the .d-quote CSS class so it
+            survives a real-quote swap — reviewer round-6 item 3. */}
         <StaggerGroup className="mt-14 grid gap-x-16 gap-y-14 md:mt-20 md:grid-cols-2">
           {testimonials.items.map((t, i) => (
             <StaggerItem key={i}>
               <figure className="flex h-full flex-col border-t border-[color:var(--hairline-strong)] pt-7">
                 <p className="eyebrow text-brass">{t.context}</p>
-                <blockquote className="d-quote mt-6 text-ink [text-wrap:balance]">{t.quote}</blockquote>
+                <blockquote className="d-quote mt-6 text-ink">{t.quote}</blockquote>
                 <figcaption className="mt-8 flex items-center gap-4">
                   <span className="h-px w-8 bg-brass" />
                   <span className="font-display text-lg text-ink" style={{ fontWeight: 440 }}>

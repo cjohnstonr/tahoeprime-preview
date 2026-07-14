@@ -40,7 +40,10 @@ does not apply, delete that object from `stats[]` (the grid reflows to 3-up).
 (a snow-country river canyon, a Donner Lake overlook, a Crystal Bay boat aerial) — the intro says
 so and asserts nothing about her business. Every area label is one of the nine verified service
 areas. Per real represented home, provide:
-- **Real listing/sold photography** of the home (replace `gallery-1..4.webp`).
+- **Real listing/sold photography** of the home (replace `gallery-1..3.webp`).
+- **Orientation matters:** the large hero cells (`span: "wide"` and `span: "full"`) expect
+  **landscape** photos; a portrait-oriented photo will need a re-crop or a re-balance of the
+  asymmetric grid (adjust the `span` values in `portfolio.items[]`).
 - **`area`** — the real neighborhood (must stay within the nine verified service areas).
 - **`meta`** — real sold price + side represented (currently `$X,XXX,XXX · Represented Seller/Buyer`).
 - The grid handles 3–6 `items[]`; add or remove once real photography exists.

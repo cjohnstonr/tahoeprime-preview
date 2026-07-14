@@ -46,14 +46,17 @@ body text on light (fails AA there) — only rules, small caps labels on dark, a
 
 **Pacing:** alternate dark (`--ink`) and light (`--shore`/`--snow`) sections for cinematic rhythm:
 hero(video)→ credibility(ink)→ story(shore)→ proof(ink gallery)→ voices(shore)→ place(ink imagery
-band)→ how(shore)→ channel(ink)→ contact(ink)→ footer(ink). Proof went to ink (round-4) and the
-channel band went to ink (round-5): the sold work reads as art on gallery walls, the market-
-intelligence band gains cinema, and together they remove the story→proof→voices three-light run
-(→ light→dark→light) AND the how→channel two-light run — the page now closes on a deliberate dark
-finale (channel→contact→footer, three distinct sections). Gradients: the hero's full-bleed bottom
-wash stays ≤40% (keeps the image bright, §4), plus a focused radial vignette behind the hero copy
-that peaks higher locally — a text-legibility scrim, not an image wash — so the white eyebrow clears
-a measured 4.5:1 over the bright horizon (see the hero-eyebrow note below).
+band)→ how(shore)→ channel(snow, dark-anchored)→ contact(ink)→ footer(ink). Proof went to ink
+(round-4). The channel band went to ink in round-5 (to kill the how→channel two-light run) but that
+created a three-ink tail (channel→contact→footer); round-6 resolves BOTH by making the channel band
+LIGHT (`--snow`, distinct from How's `--shore`) while its two episode covers are large, ink-framed,
+heavily-scrimmed DARK cards that carry the section's visual mass. Net tail: light → light-with-dark-
+anchors → ink closer → footer — neither "two identical lights" nor "three darks," a deliberate step
+DOWN into the ink Contact. Gradients: the hero's full-bleed bottom wash stays ≤40% (keeps the image
+bright, §4), plus focused text-legibility scrims that peak higher locally — a radial vignette behind
+the hero copy, and a denser bottom band on the big Place cards — so the white hero eyebrow (5.7:1)
+and the white "Two States" kicker (6.1:1) clear a measured 4.5:1 over their bright frames (see the
+eyebrow-contrast note below).
 
 ## Space & motion
 

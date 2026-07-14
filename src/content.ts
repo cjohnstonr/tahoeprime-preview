@@ -137,14 +137,17 @@ export const testimonials = {
   items: [
     {
       context: "Seller · Incline Village",
+      // Length matched to the second quote (~6 lines) and the final two words bound
+      // with a non-breaking space so no lone word strands the last line at either
+      // breakpoint — balance's ~6-line cap can't be relied on alone (round-6 item 3).
       quote:
-        "A client’s own words go here — two sentences, in their voice, about how the sale felt and what set the experience apart. Held at this measure so the pull-quote’s rhythm reads true today.",
+        "A client’s own words belong here — two sentences, in their voice, on how the sale felt and what set it apart. Held at true length so the type reads honestly until the real quote lands.",
       name: "Client name to follow",
     },
     {
       context: "Buyer · Olympic Valley",
       quote:
-        "A second testimonial lives here at the same length — the buyer or seller describing the judgment, the discretion, the outcome. Two sentences is the target, so the layout stays honest before the real quote lands.",
+        "A second voice lives here at the same length — a buyer or seller on the judgment, the discretion, the result. Two sentences is the target until the real words arrive.",
       name: "Client name to follow",
     },
   ],

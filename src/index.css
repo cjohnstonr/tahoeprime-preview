@@ -140,7 +140,12 @@
     font-size: clamp(1.55rem, 3.3vw, 2.7rem);
     line-height: 1.22;
     letter-spacing: -0.014em;
-    text-wrap: pretty;
+    /* balance evens the rag so no lone word strands on the last line; hyphens:none
+       stops the serif from breaking words like "pull-quote's" across lines. Both
+       live here (not in copy) so they survive a real-quote swap — reviewer round-6
+       item 3. */
+    text-wrap: balance;
+    hyphens: none;
   }
   .d-sig {
     font-family: var(--font-display);
