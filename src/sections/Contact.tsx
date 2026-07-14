@@ -50,12 +50,15 @@ export default function Contact() {
             <h2 className="d-section mt-6 max-w-[18ch] text-snow [text-wrap:balance]">{noWidow(contact.title)}</h2>
             <p className="lead mt-7 max-w-[42ch] text-snow/70">{contact.support}</p>
 
-            <div className="mt-11 space-y-4">
-              <a href={site.phoneHref} className="group flex items-center gap-4 text-lg text-snow hover:text-brass-bright transition-colors">
+            {/* min-h-44 + w-fit: these are the two most important links on the page (the whole
+                section is a concierge invitation) and they measured 28px tall — under §11 Gate
+                4's >=44px tap target. w-fit keeps the hit area on the text, not the column. */}
+            <div className="mt-11 space-y-2">
+              <a href={site.phoneHref} className="group flex min-h-[44px] w-fit items-center gap-4 text-lg text-snow hover:text-brass-bright transition-colors">
                 <Phone className="h-5 w-5 text-brass" />
                 <span className="tabular-nums tracking-wide">{site.phone}</span>
               </a>
-              <a href={`mailto:${site.email.replace(/[{}]/g, "").trim()}`} className="group flex items-center gap-4 text-lg text-snow hover:text-brass-bright transition-colors">
+              <a href={`mailto:${site.email.replace(/[{}]/g, "").trim()}`} className="group flex min-h-[44px] w-fit items-center gap-4 text-lg text-snow hover:text-brass-bright transition-colors">
                 <Mail className="h-5 w-5 text-brass" />
                 <span className="tracking-wide">{site.email}</span>
               </a>

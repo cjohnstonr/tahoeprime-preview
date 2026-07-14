@@ -33,10 +33,17 @@ export default function Footer() {
           {/* Explore */}
           <nav aria-label="Footer" className="md:col-span-3">
             <p className="eyebrow text-snow/55">Explore</p>
-            <ul className="mt-5 space-y-3">
+            {/* Each link is its OWN 44px tap target (min-h-44 + inline-flex), not a 14px text
+                node leaned on by space-y: that pitched the rows at ~38px and failed §11 Gate 4's
+                >=44px rule — while the social icons directly above sat on a deliberate 44px grid.
+                w-fit keeps the underline hugging the glyphs, not the full column. */}
+            <ul className="mt-3">
               {nav.map((n) => (
                 <li key={n.href}>
-                  <a href={n.href} className="link-underline text-sm text-snow/75 hover:text-snow">
+                  <a
+                    href={n.href}
+                    className="link-underline inline-flex min-h-[44px] w-fit items-center text-sm text-snow/75 hover:text-snow"
+                  >
                     {n.label}
                   </a>
                 </li>

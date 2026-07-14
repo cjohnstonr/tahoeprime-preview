@@ -47,7 +47,9 @@ export default function Header() {
         }`}
       />
       <div className="container-tp relative flex items-center justify-between py-4 md:py-5 text-snow">
-        <a href="#top" className="group flex items-center gap-2.5" aria-label={`${site.brand} — home`}>
+        {/* min-h-44: the wordmark is a real link (home) and measured 24px tall — under §11
+            Gate 4's >=44px tap target. w-fit keeps the hit area on the mark, not the bar. */}
+        <a href="#top" className="group flex min-h-[44px] w-fit items-center gap-2.5" aria-label={`${site.brand} — home`}>
           <Peak className="h-6 w-6 text-brass" />
           <span className="font-display text-[1.15rem] leading-none tracking-tight" style={{ fontWeight: 460 }}>
             Tahoe&nbsp;Prime
