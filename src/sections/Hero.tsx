@@ -15,12 +15,19 @@ export default function Hero() {
   const reduce = useReducedMotion();
   const [videoOn, setVideoOn] = useState(false);
   const [ready, setReady] = useState(false);
+  const [showVideo, setShowVideo] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
     setReady(true); // trigger the entrance after mount/first paint
-    const v = videoRef.current;
-    if (v && v.readyState >= 3) setVideoOn(true);
+    // Mount the ambient video only AFTER the LCP window (perf round-7). A full-viewport
+    // <video> is a replaced element that geometrically occludes the static poster behind
+    // it — while present it excludes the poster as the LCP candidate and pushes LCP onto
+    // the slow React-rendered H1 (~3.6s). Deferring the mount lets the persistent poster
+    // settle as the LCP (~FCP); the video then fades in over it, same as before, and since
+    // it is the same viewport size it never resets the already-recorded LCP.
+    const t = setTimeout(() => setShowVideo(true), 1600);
+    return () => clearTimeout(t);
   }, []);
 
   const line = (i: number) =>
@@ -29,43 +36,38 @@ export default function Hero() {
       : { opacity: ready ? 1 : 0, y: ready ? 0 : 20, transition: { duration: 0.7, ease: EASE, delay: 0.15 + i * 0.11 } };
 
   return (
-    <section id="top" className="relative min-h-[100svh] w-full overflow-hidden bg-ink">
-      {/* Layer 1 — poster (LCP): paints instantly, preloaded in index.html. A phone
-          gets a sharp PORTRAIT crop from the 1920 master (it only upscales ~1.6x on a
-          tall 390px viewport, vs ~1.9x for the landscape poster) — reviewer item 3. */}
-      <picture>
-        <source media="(max-width: 767px)" srcSet="/media/hero-poster-mobile.jpg" />
-        <img
-          src="/media/hero-poster.jpg"
-          alt="Glassy turquoise Lake Tahoe at first light, paddleboarders gliding past a granite boulder beneath snow-capped peaks."
-          width={1600}
-          height={900}
-          decoding="async"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-      </picture>
+    <section id="top" className="relative min-h-[100svh] w-full overflow-hidden">
+      {/* Layer 1 — poster (LCP) lives as a PERSISTENT static element in index.html,
+          BEHIND #root (-z-10), not here: an in-React poster gets re-created at JS-mount
+          and resets LCP to ~3.6s (perf round-7). This section is transparent (no bg, no
+          poster) so that static poster shows through until the video fades in; at rest the
+          opaque video covers it, so the frame is pixel-identical to before. SYNC WARNING:
+          the index.html poster <picture> must stay in the video's framing family. */}
 
-      {/* Layer 2 — ambient video, fades in over the poster once ready */}
-      <motion.video
-        ref={videoRef}
-        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1200ms] ${
-          videoOn ? "opacity-100" : "opacity-0"
-        }`}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        poster="/media/hero-poster.jpg"
-        aria-hidden="true"
-        onLoadedData={() => setVideoOn(true)}
-        initial={{ scale: 1 }}
-        animate={reduce ? { scale: 1 } : { scale: 1.05 }}
-        transition={{ duration: 8, ease: "easeOut" }}
-      >
-        <source src="/media/hero-720.mp4" media="(max-width: 767px)" type="video/mp4" />
-        <source src="/media/hero-1080.mp4" type="video/mp4" />
-      </motion.video>
+      {/* Layer 2 — ambient video, mounted after the LCP window, then fades in over the
+          poster once ready (see showVideo note above). */}
+      {showVideo && (
+        <motion.video
+          ref={videoRef}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-[1200ms] ${
+            videoOn ? "opacity-100" : "opacity-0"
+          }`}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="none"
+          poster="/media/hero-poster.jpg"
+          aria-hidden="true"
+          onLoadedData={() => setVideoOn(true)}
+          initial={{ scale: 1 }}
+          animate={reduce ? { scale: 1 } : { scale: 1.05 }}
+          transition={{ duration: 8, ease: "easeOut" }}
+        >
+          <source src="/media/hero-720.mp4" media="(max-width: 767px)" type="video/mp4" />
+          <source src="/media/hero-1080.mp4" type="video/mp4" />
+        </motion.video>
+      )}
 
       {/* Layer 3 — scrims. Two jobs, split so the water stays bright:
           (A) a full-bleed bottom wash capped at 40% (§4) that keeps the overall image

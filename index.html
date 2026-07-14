@@ -25,9 +25,11 @@
     <meta name="twitter:description" content="Luxury Lake Tahoe real estate, California & Nevada." />
     <meta name="twitter:image" content="https://tahoeprime.com/media/hero-poster.jpg" />
 
-    <!-- LCP + display-font preloads (responsive: sharp portrait poster on phones) -->
-    <link rel="preload" as="image" href="/media/hero-poster.jpg" media="(min-width: 768px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="/media/hero-poster-mobile.jpg" media="(max-width: 767px)" fetchpriority="high" />
+    <!-- LCP + display-font preloads (responsive: sharp portrait poster on phones).
+         WebP (perf round-7): ~40% smaller than the JPG for a faster LCP; JPG stays as the
+         <picture> fallback + the OG/social + <video poster> image. -->
+    <link rel="preload" as="image" type="image/webp" href="/media/hero-poster.webp" media="(min-width: 768px)" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href="/media/hero-poster-mobile.webp" media="(max-width: 767px)" fetchpriority="high" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-var.woff2" crossorigin />
 
     <!-- RealEstateAgent structured data (verified facts only; unknowns omitted, never faked) -->
@@ -61,7 +63,34 @@
     </script>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root" class="relative">
+      <!-- PERSISTENT hero poster = the LCP element (perf round-7). It lives inside #root
+           (a positioned content element) but OUTSIDE the React mount node #app, so React
+           never touches it: an in-React or #root-clearing shell gets re-created at
+           JS-mount, resetting LCP to ~3.6s (measured render-delay 3.1s). As a positioned
+           child of content it paints from first HTML paint (~FCP) and stays, so the poster
+           — not the slow React H1 — is the LCP. The React Hero renders its video + scrims
+           + text TRANSPARENTLY on top of this (Hero.tsx section has no bg, no poster layer).
+           SYNC WARNING: the <picture> sources + object-cover crop must match Hero's video
+           framing; if the hero poster crop changes, change it here. -->
+      <div class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[100svh] overflow-hidden bg-ink">
+        <picture>
+          <source type="image/webp" media="(max-width: 767px)" srcset="/media/hero-poster-mobile.webp" />
+          <source type="image/webp" media="(min-width: 768px)" srcset="/media/hero-poster.webp" />
+          <source media="(max-width: 767px)" srcset="/media/hero-poster-mobile.jpg" />
+          <img
+            src="/media/hero-poster.jpg"
+            alt="Glassy turquoise Lake Tahoe at first light beneath snow-capped peaks."
+            width="1600"
+            height="900"
+            fetchpriority="high"
+            decoding="async"
+            class="absolute inset-x-0 top-0 h-[calc(100%-8px)] w-full object-cover"
+          />
+        </picture>
+      </div>
+      <div id="app"></div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
