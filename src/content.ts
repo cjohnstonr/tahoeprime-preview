@@ -80,7 +80,7 @@ export const story = {
   signName: "Jovanah McKinney",
   signRole: "REALTOR® · California & Nevada",
   portraitAlt:
-    "Interim portrait slot — a Tahoe pier at golden hour stands in until the client’s own portrait is provided.",
+    "Interim portrait slot — a lone paddleboarder on glassy Lake Tahoe stands in until the client’s own portrait is provided.",
 };
 
 /**
@@ -96,20 +96,20 @@ export const portfolio = {
   // — only that these are settings and that real photography/figures replace them.
   // Every area label is one of the nine VERIFIED service areas (reviewer B3).
   intro:
-    "These are the settings the work happens in — the water, the valleys, the snow country, both sides of the line. Real listing photography and figures take their place here before launch.",
+    "These are the settings the work happens in — the valleys, the snow country, both sides of the line. Real listing photography and figures take their place here before launch.",
   items: [
     {
       img: "/media/gallery-1.webp",
-      alt: "Aerial of a boat on glassy turquoise Lake Tahoe water over a granite shelf — an interim Tahoe setting, not a pictured home.",
-      area: "Incline Village",
-      meta: "$X,XXX,XXX · Represented Seller",
+      alt: "A snow-lined river canyon threading a pine forest — an interim Tahoe setting, not a pictured home.",
+      area: "Northstar",
+      meta: "$X,XXX,XXX · Represented Buyer",
       span: "wide",
     },
     {
       img: "/media/gallery-2.webp",
-      alt: "A snow-lined river canyon threading a pine forest — an interim Tahoe setting, not a pictured home.",
+      alt: "A snowy overlook above the deep blue of Donner Lake — an interim Tahoe setting, not a pictured home.",
       area: "Donner Lake",
-      meta: "$X,XXX,XXX · Represented Buyer",
+      meta: "$X,XXX,XXX · Represented Seller",
       span: "tall",
     },
     {
@@ -117,14 +117,7 @@ export const portfolio = {
       alt: "A rustic fence line below the granite of Olympic Valley — an interim Tahoe setting, not a pictured home.",
       area: "Olympic Valley",
       meta: "$X,XXX,XXX · Represented Seller",
-      span: "std",
-    },
-    {
-      img: "/media/gallery-4.webp",
-      alt: "Three people walking a wooden pier toward moored boats on Lake Tahoe — an interim Tahoe setting, not a pictured home.",
-      area: "Crystal Bay",
-      meta: "$X,XXX,XXX · Represented Buyer",
-      span: "wide",
+      span: "full",
     },
   ],
 };
@@ -165,7 +158,7 @@ export const place = {
   chapters: [
     {
       img: "/media/place-lake.webp",
-      alt: "Glassy turquoise Lake Tahoe with paddleboarders and a granite boulder, snow-capped peaks beyond.",
+      alt: "An aerial of a boat resting on the glassy turquoise water off Tahoe's North Shore, granite boulders beneath the surface.",
       kicker: "The North Shore",
       line: "Crystal Bay to Incline Village, where the water turns impossible blue and the best docks are never listed.",
     },
@@ -174,12 +167,6 @@ export const place = {
       alt: "Golden meadow and rustic fence below the granite face of Olympic Valley.",
       kicker: "The Ski Valleys",
       line: "Olympic Valley and Alpine Meadows — where the right home comes with a mountain in the window.",
-    },
-    {
-      img: "/media/place-donner.webp",
-      alt: "Snow-covered overlook above the deep blue of Donner Lake at first light.",
-      kicker: "Snow Country",
-      line: "Donner Lake, Northstar, and the quiet snow-country addresses that only make sense once you’ve wintered here.",
     },
     {
       img: "/media/place-reno.webp",
@@ -236,13 +223,12 @@ export const channel = {
   href: "https://www.youtube.com/@tahoeprime",
   ctaLabel: "Watch on YouTube",
   handle: "youtube.com/@tahoeprime",
-  // Two styled facade thumbnails (§7.8, 2–3). Both are distinct ski-country frames
-  // used nowhere else on the page (reviewer B2 "distinct, unused frame"). Each links
-  // out to @tahoeprime; real video titles + IDs for true click-to-play embeds come
-  // from the channel — see CONTENT_TODO.md.
+  // Two styled facade thumbnails (§7.8, 2–3), each a distinct frame used nowhere
+  // else on the page. Each links out to @tahoeprime; real video titles + IDs for
+  // true click-to-play embeds come from the channel — see CONTENT_TODO.md.
   videos: [
     { img: "/media/channel-1.webp", title: "The Latest Market Report", alt: "An overhead aerial of a snow-country ski run above Lake Tahoe — interim video thumbnail." },
-    { img: "/media/channel-2.webp", title: "The Season Ahead", alt: "A snow-country ski run under winter light above Lake Tahoe — interim video thumbnail." },
+    { img: "/media/channel-2.webp", title: "The Season Ahead", alt: "Three friends walking a Tahoe pier toward moored boats on a still summer morning — interim video thumbnail." },
   ],
 };
 

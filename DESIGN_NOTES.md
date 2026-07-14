@@ -61,11 +61,30 @@ scrim (black→transparent ≤40%).
   `prefers-reduced-motion`: entrances become instant, count-ups render finals, video keeps
   playing (ambient) but no scale.
 
-## Imagery grade
+## Imagery grade — the ONE chain (recorded; §4 "one shoot")
 
-All stills + both hero videos share one gentle bake: `eq=saturation=0.94:contrast=1.04` (ffmpeg,
-build-time). The footage is already one shoot (the recovered hero reel) — this is polish, not
-rescue. Every `<img>` gets width/height (CLS <0.05), lazy below the fold, meaningful alt.
+Every still, both hero posters, and both hero videos pass through a single ffmpeg grade chain
+that pulls the warm-turquoise summer frames and the washed/cool winter frames into one muted,
+matte, slightly-desaturated alpine palette — then a lanczos downscale + light unsharp for crispness:
+
+```
+GRADE = eq=saturation=0.66:contrast=1.065:gamma=0.98,
+        colorbalance=rs=0.03:bs=-0.03:rh=-0.02:bh=0.025,
+        curves=all='0/0.022 1/0.96'
+POST  = scale=<w>:-1:flags=lanczos, unsharp=5:5:0.5:5:5:0.0
+```
+
+- `saturation=0.66` mutes the electric turquoise and the golden meadow toward a common alpine key.
+- `colorbalance` puts a warm shadow / cool-highlight split on ALL frames — the unifier.
+- `curves` lifts blacks to 0.022 and pulls whites to 0.96 (a film-matte that tames blown/washed frames).
+- Verified via a montage of all final stills before wiring (reviewer round-3 method).
+
+**Frame selection** is deliberate, one distinct composition per slot (contact-sheet survey of the
+whole 28s master): every scene is used once except LAKE (hero wide + portrait single-paddleboarder
+crop) and MEADOW (two distinct fence angles). The story portrait implies a single presence and is
+never a portfolio scene. **Mobile hero** uses a portrait 9:16 crop (poster + video) from the 1920
+master, so it only upscales ~1.6× on a 390px phone instead of the ~2.3× of a landscape 720p source.
+Every `<img>` gets width/height (CLS <0.05), lazy below the fold, meaningful alt.
 
 ## Token tuning recorded
 

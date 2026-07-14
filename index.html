@@ -25,8 +25,9 @@
     <meta name="twitter:description" content="Luxury Lake Tahoe real estate, California & Nevada." />
     <meta name="twitter:image" content="https://tahoeprime.com/media/hero-poster.jpg" />
 
-    <!-- LCP + display-font preloads -->
-    <link rel="preload" as="image" href="/media/hero-poster.jpg" fetchpriority="high" />
+    <!-- LCP + display-font preloads (responsive: sharp portrait poster on phones) -->
+    <link rel="preload" as="image" href="/media/hero-poster.jpg" media="(min-width: 768px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/media/hero-poster-mobile.jpg" media="(max-width: 767px)" fetchpriority="high" />
     <link rel="preload" as="font" type="font/woff2" href="/fonts/fraunces-var.woff2" crossorigin />
 
     <!-- RealEstateAgent structured data (verified facts only; unknowns omitted, never faked) -->

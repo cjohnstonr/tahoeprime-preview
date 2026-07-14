@@ -50,7 +50,7 @@ export default function Place() {
           </div>
         </Reveal>
 
-        <StaggerGroup className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 md:mt-6 md:grid-cols-3">
+        <StaggerGroup className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2">
           {place.chapters.slice(1).map((c) => (
             <StaggerItem key={c.kicker}>
               <PlaceCard c={c} />

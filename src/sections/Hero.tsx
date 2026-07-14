@@ -27,16 +27,20 @@ export default function Hero() {
 
   return (
     <section id="top" className="relative min-h-[100svh] w-full overflow-hidden bg-ink">
-      {/* Layer 1 — poster (LCP): paints instantly, preloaded in index.html */}
-      <img
-        src="/media/hero-poster.jpg"
-        alt="Glassy turquoise Lake Tahoe at first light, paddleboarders gliding past a granite boulder beneath snow-capped peaks."
-        width={1600}
-        height={900}
-        decoding="async"
-        // LCP priority is set via the <link rel="preload" fetchpriority="high"> in index.html
-        className="absolute inset-0 h-full w-full object-cover"
-      />
+      {/* Layer 1 — poster (LCP): paints instantly, preloaded in index.html. A phone
+          gets a sharp PORTRAIT crop from the 1920 master (it only upscales ~1.6x on a
+          tall 390px viewport, vs ~1.9x for the landscape poster) — reviewer item 3. */}
+      <picture>
+        <source media="(max-width: 767px)" srcSet="/media/hero-poster-mobile.jpg" />
+        <img
+          src="/media/hero-poster.jpg"
+          alt="Glassy turquoise Lake Tahoe at first light, paddleboarders gliding past a granite boulder beneath snow-capped peaks."
+          width={1600}
+          height={900}
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      </picture>
 
       {/* Layer 2 — ambient video, fades in over the poster once ready */}
       <motion.video

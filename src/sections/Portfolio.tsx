@@ -13,25 +13,24 @@ export default function Portfolio() {
           </div>
         </Reveal>
 
-        {/* Four frames in an asymmetric editorial grid (wide landscape alternating
-            with tall crop). Titles are the verified REGION shown — honest for
-            scenery; no building noun is implied. */}
+        {/* Three frames in an asymmetric editorial grid: a wide landscape beside a
+            tall crop, then a full-bleed band. Titles are the verified REGION shown —
+            honest for scenery; no building noun is implied. */}
         <StaggerGroup className="mt-14 grid grid-cols-1 gap-x-8 gap-y-14 md:mt-20 md:grid-cols-12">
           {portfolio.items.map((it, i) => {
-            const wide = it.span === "wide";
+            const col = it.span === "full" ? "md:col-span-12" : it.span === "wide" ? "md:col-span-8" : "md:col-span-4";
+            const aspect = it.span === "full" ? "aspect-[16/10] md:aspect-[21/9]" : it.span === "wide" ? "aspect-[16/10]" : "aspect-[4/5]";
             return (
-              <StaggerItem key={i} className={wide ? "md:col-span-8" : "md:col-span-4"}>
+              <StaggerItem key={i} className={col}>
                 <figure className="group">
                   <div className="overflow-hidden bg-shore-2">
                     <img
                       src={it.img}
                       alt={it.alt}
-                      width={wide ? 1280 : 900}
-                      height={wide ? 800 : 1125}
+                      width={it.span === "tall" ? 900 : 1280}
+                      height={it.span === "tall" ? 1125 : 800}
                       loading="lazy"
-                      className={`w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] ${
-                        wide ? "aspect-[16/10]" : "aspect-[4/5]"
-                      }`}
+                      className={`w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] ${aspect}`}
                     />
                   </div>
                   <figcaption className="mt-5 border-t border-[color:var(--line-ink)] pt-4">
