@@ -1,7 +1,6 @@
 import { testimonials } from "../content";
 import { Reveal, StaggerGroup, StaggerItem } from "../lib/motion";
 import { Quote } from "../lib/icons";
-import { noWidow } from "../lib/text";
 
 export default function Testimonials() {
   return (
@@ -29,7 +28,7 @@ export default function Testimonials() {
                 <p className="eyebrow text-brass-deep">{t.context}</p>
                 {/* noWidow is visual-only (nbsp), so the client's verbatim words are unchanged
                     — it only stops the last word stranding on its own row at 390px. */}
-                <blockquote className="d-quote mt-6 text-ink">{noWidow(t.quote)}</blockquote>
+                <blockquote className="d-quote mt-6 text-ink">{t.quote}</blockquote>
                 {/* mt-auto on desktop drops both attributions to a shared baseline so the
                     unequal-length quotes don't leave the shorter one's name floating high
                     (the two columns stretch to equal height in the grid). */}

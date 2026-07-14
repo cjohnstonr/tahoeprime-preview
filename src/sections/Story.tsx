@@ -1,7 +1,6 @@
 import { story } from "../content";
 import { Reveal } from "../lib/motion";
 import { Quote } from "../lib/icons";
-import { noWidow } from "../lib/text";
 
 export default function Story() {
   // Explicit two-row grid on desktop so the three blocks place independently of DOM
@@ -67,7 +66,7 @@ export default function Story() {
             <Reveal>
               <blockquote className="mt-12 border-l border-brass/40 pl-7">
                 <Quote className="mb-4 h-6 w-9 text-brass" />
-                <p className="d-quote text-ink">{noWidow(story.pullquote)}</p>
+                <p className="d-quote text-ink">{story.pullquote}</p>
               </blockquote>
             </Reveal>
           </div>

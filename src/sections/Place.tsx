@@ -1,6 +1,5 @@
 import { place } from "../content";
 import { Reveal, StaggerGroup, StaggerItem } from "../lib/motion";
-import { noWidow } from "../lib/text";
 
 type Chapter = (typeof place.chapters)[number];
 
@@ -33,11 +32,11 @@ function PlaceCard({ c, big }: { c: Chapter; big?: boolean }) {
             eyebrow colour follows its ground (index.css): snow over photography, because
             brass can't clear 4.5:1 over a bright band within §4's scrim ceiling. */}
         <p className="eyebrow w-fit text-snow">{c.kicker}</p>
-        {/* noWidow binds the final two words so the display line never strands one word at
-            390px; the place names themselves are bound with nbsp in content.ts so the breaker
-            can't fracture "Incline Village". d-quote already carries text-wrap:balance. */}
+        {/* Orphan control is text-wrap:pretty inside .d-quote — do NOT also noWidow() this;
+            two mechanisms fight and produce a 2-word stub. The place names are bound with
+            nbsp in content.ts so the breaker can't fracture "Incline Village". */}
         <p className={`mt-3 max-w-[34ch] text-snow ${big ? "d-quote" : "font-display text-[1.25rem] leading-snug"}`}>
-          {noWidow(c.line)}
+          {c.line}
         </p>
       </figcaption>
     </figure>

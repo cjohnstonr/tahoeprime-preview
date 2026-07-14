@@ -1,0 +1,27 @@
+# Render static site — CLIENT REVIEW PREVIEW for Tahoe Prime.
+#
+# Static Site (NOT a Web Service): free-tier Web Services spin down and cold-start ~50s, which
+# murders the luxury feel this site is built for. Static sites don't sleep. (Constitution §6.)
+services:
+  - type: web
+    runtime: static
+    name: tahoeprime-preview
+    plan: free
+    rootDir: site
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    pullRequestPreviewsEnabled: false
+    headers:
+      # NOINDEX THE PREVIEW. This is a review link for Jovanah, not a launch. Her real site is
+      # live at tahoeprime.com; letting a *.onrender.com copy get crawled risks duplicate-content
+      # confusion against her own domain. index.html also sets rel=canonical to tahoeprime.com,
+      # but a header is the reliable belt-and-braces.
+      # REMOVE THIS BLOCK when the site goes live on the real domain, or it will stay invisible.
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow
+    routes:
+      # SPA fallback (§6): single-page app, so unknown paths must serve index.html.
+      - type: rewrite
+        source: /*
+        destination: /index.html

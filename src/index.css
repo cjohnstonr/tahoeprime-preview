@@ -161,11 +161,13 @@
     font-size: clamp(1.55rem, 3.3vw, 2.7rem);
     line-height: 1.22;
     letter-spacing: -0.014em;
-    /* balance evens the rag so no lone word strands on the last line; hyphens:none
-       stops the serif from breaking words like "pull-quote's" across lines. Both
-       live here (not in copy) so they survive a real-quote swap — reviewer round-6
-       item 3. */
-    text-wrap: balance;
+    /* text-wrap: PRETTY, not balance. balance silently stops applying past ~6 lines, so a
+       9-line testimonial got no orphan protection at 390 at all; pretty works at any length
+       and is the property built for this. Do NOT also noWidow() text using this class —
+       binding the last two words turns a 1-word orphan into a 2-word stub that drops as a
+       pair ("our radar." at 35% of measure under a line ending at 72%). One mechanism, not
+       two. hyphens:none stops the serif breaking words like "pull-quote's" across lines. */
+    text-wrap: pretty;
     hyphens: none;
   }
   .d-sig {
