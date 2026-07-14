@@ -44,13 +44,16 @@ export default function Story() {
                   second sentence mid-line, destroying the very structure the line is built on.
                   Each sentence gets its own block so the parallel survives at BOTH breakpoints
                   (§1 — the phone is not an afterthought). Sentences still wrap internally. */}
-              <h2 className="d-section mt-6 max-w-[18ch] text-ink">
-                {story.title.split(/(?<=\.)\s+/).map((sentence, i) => (
-                  <span key={i} className="block">
-                    {noWidow(sentence)}
-                  </span>
-                ))}
-              </h2>
+              {/* DO NOT split this title into per-sentence blocks, and DO NOT noWidow() it.
+                  Both were tried and both STRAND "You are" on its own row at 1440: the narrative
+                  column is ~536px, so at d-section size neither sentence ("You are not hiring a
+                  listing." = 29ch) fits on one line, and binding "hiring judgment." into an atom
+                  removes the only other break point. A single balanced h2 wraps to
+                  "You are not hiring / a listing. You are / hiring judgment." — no single-word
+                  line, which is the Gate 8 test. The rhetorical parallel would read better
+                  hand-broken, but not at the cost of a widow; fixing BOTH needs a smaller
+                  type size or a wider column — see HANDOFF.md. */}
+              <h2 className="d-section mt-6 max-w-[18ch] text-ink">{story.title}</h2>
             </Reveal>
 
             <div className="mt-9 space-y-6 text-[1.02rem] leading-relaxed text-granite body-measure">
