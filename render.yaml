@@ -7,7 +7,9 @@ services:
     runtime: static
     name: tahoeprime-preview
     plan: free
-    rootDir: site
+    # NO rootDir: this repo's ROOT is the site itself (package.json + src/ at the top level),
+    # because it was created from inside the site/ folder. A rootDir of "site" points at a
+    # subfolder that does not exist and fails the build with "Root directory does not exist".
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     pullRequestPreviewsEnabled: false
