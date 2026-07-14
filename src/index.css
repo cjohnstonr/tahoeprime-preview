@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Self-hosted variable fonts (zero external requests, swap, preload) */
+/* ------------------------------------------------------------------ */
+@font-face {
+  font-family: "Fraunces Variable";
+  src: url("/fonts/fraunces-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: normal;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk Variable";
+  src: url("/fonts/hanken-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens — §4 palette is LAW (exact hexes). Derived tints are */
+/*  opacity/mix variants of the same six, documented in DESIGN_NOTES.  */
+/* ------------------------------------------------------------------ */
+@theme {
+  --color-ink: #0b1d26;        /* deep lake blue-black */
+  --color-ink-2: #0e2530;      /* derived: lifted ink for layered panels */
+  --color-granite: #2e3538;    /* body text on light */
+  --color-granite-soft: #5b6468; /* derived: muted body/caption (AA on shore/snow) */
+  --color-alpine: #41554b;     /* muted pine, sparing */
+  --color-shore: #ede6dc;      /* warm sand/paper */
+  --color-shore-2: #e4dbcd;    /* derived: slightly deeper shore for panels */
+  --color-snow: #faf9f6;       /* near-white */
+  --color-snow-soft: #f1eee7;  /* derived: soft snow panel */
+  --color-brass: #b08d57;      /* THE accent */
+  --color-brass-bright: #c6a874; /* derived: brass on ink hover/large */
+
+  --font-display: "Fraunces Variable", ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* opacity-derived tokens (not new colors — tints of the six) */
+:root {
+  --snow-soft: rgba(250, 249, 246, 0.66);   /* muted text on ink (AA) */
+  --snow-faint: rgba(250, 249, 246, 0.42);
+  --hairline: rgba(176, 141, 87, 0.32);      /* brass hairline rules */
+  --hairline-strong: rgba(176, 141, 87, 0.55);
+  --line-ink: rgba(11, 29, 38, 0.12);        /* quiet dividers on light */
+  --line-snow: rgba(250, 249, 246, 0.14);    /* quiet dividers on dark */
+  color-scheme: light;
+}
+
+@layer base {
+  * { -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-snow);
+    color: var(--color-granite);
+    font-weight: 400;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--color-brass) 30%, transparent);
+    color: var(--color-ink);
+  }
+  :where(a, button, input, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  img, video { display: block; max-width: 100%; }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Semantic composition classes — centralize the type scale so no     */
+/*  component hardcodes sizes. Optical sizing on all display type.     */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .container-tp {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 3.5rem);
+  }
+  .section-pad { padding-block: clamp(4.5rem, 11vw, 9.5rem); }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .d-hero {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 370;
+    font-size: clamp(2.6rem, 6.6vw, 5.75rem);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .d-section {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-size: clamp(2rem, 4.4vw, 3.4rem);
+    line-height: 1.06;
+    letter-spacing: -0.021em;
+    text-wrap: balance;
+  }
+  .d-stat {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 330;
+    font-size: clamp(3rem, 7.4vw, 5.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    font-feature-settings: "tnum" 1;
+  }
+  .d-quote {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 360;
+    font-size: clamp(1.55rem, 3.3vw, 2.7rem);
+    line-height: 1.22;
+    letter-spacing: -0.014em;
+    text-wrap: pretty;
+  }
+  .d-sig {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: -0.01em;
+  }
+  .body-measure { max-width: 60ch; }
+  .lead {
+    font-size: clamp(1.05rem, 1.4vw, 1.28rem);
+    line-height: 1.62;
+  }
+
+  .rule-brass { height: 1px; width: 3.5rem; background: var(--color-brass); border: 0; }
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s var(--ease-lux);
+  }
+  .link-underline:hover { background-size: 100% 1px; }
+}
+
+/* Reduced motion: neutralize any transform/opacity intro left to CSS */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
