@@ -154,6 +154,11 @@
   }
 
   .rule-brass { height: 1px; width: 3.5rem; background: var(--color-brass); border: 0; }
+
+  /* Service-area ribbon: a spaced flex-wrap with NO glyph separators, so a wrapped
+     line can never start or end with a dangling middot (reviewer P7). The generous
+     column-gap carries the separation; the display serif keeps each area distinct. */
+  .area-ribbon { display: flex; flex-wrap: wrap; column-gap: 2.25rem; row-gap: 0.9rem; }
   .link-underline {
     background-image: linear-gradient(currentColor, currentColor);
     background-size: 0% 1px;

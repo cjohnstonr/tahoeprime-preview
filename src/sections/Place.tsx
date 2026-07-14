@@ -61,12 +61,9 @@ export default function Place() {
         <Reveal>
           <div className="mt-16 border-t border-[color:var(--line-snow)] pt-8">
             <p className="eyebrow mb-5 text-snow/45">Where she works</p>
-            <ul className="flex flex-wrap items-center gap-x-4 gap-y-3">
-              {place.areas.map((a, i) => (
-                <li key={a} className="flex items-center gap-4 text-snow/80">
-                  <span className="font-display text-[1.05rem] tracking-tight">{a}</span>
-                  {i < place.areas.length - 1 && <span aria-hidden className="text-brass/70">·</span>}
-                </li>
+            <ul className="area-ribbon text-snow/80">
+              {place.areas.map((a) => (
+                <li key={a} className="font-display text-[1.05rem] tracking-tight">{a}</li>
               ))}
             </ul>
           </div>

@@ -70,9 +70,7 @@ export default function Footer() {
           <p>
             © {year} {footer.wordmark} · {site.agent}, REALTOR<span className="align-super text-[0.7em]">®</span>
           </p>
-          <p>
-            Licensed in California &amp; Nevada · Each office independently owned and operated.
-          </p>
+          <p>Licensed in California &amp; Nevada.</p>
         </div>
       </div>
     </footer>

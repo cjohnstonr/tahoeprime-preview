@@ -4,6 +4,9 @@ import { hero } from "../content";
 import { ArrowRight, ArrowDown } from "../lib/icons";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
+// Subtle legibility halo so display text holds AA where it crosses the bright
+// mid-water band, without needing a scrim heavier than §4's 40% ceiling.
+const HERO_SHADOW = "0 1px 2px rgba(11,29,38,0.55), 0 2px 42px rgba(11,29,38,0.62)";
 
 export default function Hero() {
   const reduce = useReducedMotion();
@@ -57,32 +60,31 @@ export default function Hero() {
         <source src="/media/hero-1080.mp4" type="video/mp4" />
       </motion.video>
 
-      {/* Layer 3 — scrims (bottom-weighted, <=40%) for text legibility */}
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-ink/25" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-ink/35 to-transparent md:to-transparent" />
+      {/* Layer 3 — scrims (each <=40% per §4): a bottom-third wash plus a diagonal
+          bottom-left focus concentrated behind the text, so the video stays bright. */}
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/40 via-ink/26 to-ink/12" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-tr from-ink/40 via-ink/8 to-transparent" />
 
       {/* Layer 4 — content, anchored bottom-left (editorial) */}
       <div className="relative flex min-h-[100svh] flex-col justify-end pb-[clamp(3.5rem,9vh,6rem)] pt-28">
         <div className="container-tp text-snow">
-          <motion.p className="eyebrow text-brass-bright" animate={line(0)}>
+          <motion.p className="eyebrow text-brass-bright" style={{ textShadow: HERO_SHADOW }} animate={line(0)}>
             {hero.eyebrow}
           </motion.p>
-          <motion.h1 className="d-hero mt-6 max-w-[15ch] text-snow" animate={line(1)}>
+          <motion.h1 className="d-hero mt-6 max-w-[15ch] text-snow" style={{ textShadow: HERO_SHADOW }} animate={line(1)}>
             {hero.headline}
           </motion.h1>
-          <motion.p className="lead mt-7 max-w-[46ch] text-snow/80" animate={line(2)}>
+          <motion.p className="lead mt-7 max-w-[44ch] text-snow/90" style={{ textShadow: HERO_SHADOW }} animate={line(2)}>
             {hero.support}
           </motion.p>
-          <motion.div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4" animate={line(3)}>
+          {/* §7.1 — one quiet CTA */}
+          <motion.div className="mt-9" animate={line(3)}>
             <a
               href={hero.ctaPrimary.href}
-              className="group inline-flex items-center gap-2.5 rounded-full border border-snow/45 bg-snow/5 px-7 py-3.5 text-[0.9rem] tracking-wide text-snow backdrop-blur-sm transition-colors duration-300 hover:bg-snow hover:text-ink"
+              className="group inline-flex items-center gap-2.5 rounded-full border border-snow/50 bg-snow/5 px-7 py-3.5 text-[0.9rem] tracking-wide text-snow backdrop-blur-sm transition-colors duration-300 hover:bg-snow hover:text-ink"
             >
               {hero.ctaPrimary.label}
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </a>
-            <a href={hero.ctaSecondary.href} className="link-underline text-[0.9rem] tracking-wide text-snow/85 hover:text-snow">
-              {hero.ctaSecondary.label}
             </a>
           </motion.div>
         </div>

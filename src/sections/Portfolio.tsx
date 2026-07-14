@@ -6,21 +6,20 @@ export default function Portfolio() {
     <section id="portfolio" className="section-pad scroll-mt-24 bg-snow text-granite">
       <div className="container-tp">
         <Reveal>
-          <div className="max-w-[46ch]">
+          <div className="max-w-[52ch]">
             <p className="eyebrow text-alpine">{portfolio.eyebrow}</p>
             <h2 className="d-section mt-6 text-ink">{portfolio.title}</h2>
             <p className="lead mt-6 text-granite-soft">{portfolio.intro}</p>
           </div>
         </Reveal>
 
-        <StaggerGroup className="mt-14 grid grid-cols-1 gap-x-6 gap-y-14 md:mt-20 md:grid-cols-12">
+        {/* Two large frames, asymmetric (wide landscape + tall crop). Titles are the
+            verified REGION shown — honest for scenery; no building noun is implied. */}
+        <StaggerGroup className="mt-14 grid grid-cols-1 gap-x-8 gap-y-14 md:mt-20 md:grid-cols-12">
           {portfolio.items.map((it, i) => {
-            const wide = i === 0 || i === 3;
+            const wide = it.span === "wide";
             return (
-              <StaggerItem
-                key={i}
-                className={wide ? "md:col-span-8" : "md:col-span-4"}
-              >
+              <StaggerItem key={i} className={wide ? "md:col-span-7" : "md:col-span-5"}>
                 <figure className="group">
                   <div className="overflow-hidden bg-shore-2">
                     <img
@@ -34,12 +33,12 @@ export default function Portfolio() {
                       }`}
                     />
                   </div>
-                  <figcaption className="mt-5">
-                    <div className="flex items-baseline justify-between gap-4 border-t border-[color:var(--line-ink)] pt-4">
-                      <h3 className="font-display text-[1.35rem] leading-tight text-ink" style={{ fontWeight: 440 }}>
-                        {it.name}
+                  <figcaption className="mt-5 border-t border-[color:var(--line-ink)] pt-4">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h3 className="font-display text-[1.4rem] leading-tight text-ink" style={{ fontWeight: 440 }}>
+                        {it.area}
                       </h3>
-                      <span className="eyebrow whitespace-nowrap text-brass">{it.area}</span>
+                      <span className="eyebrow whitespace-nowrap text-brass">Interim setting</span>
                     </div>
                     <div className="mt-2 text-sm tracking-wide text-granite-soft">{it.meta}</div>
                   </figcaption>

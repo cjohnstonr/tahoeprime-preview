@@ -1,5 +1,5 @@
 import { channel } from "../content";
-import { Reveal, StaggerGroup, StaggerItem } from "../lib/motion";
+import { Reveal } from "../lib/motion";
 import { Play, YouTube, ArrowRight } from "../lib/icons";
 
 export default function Channel() {
@@ -27,43 +27,39 @@ export default function Channel() {
           </Reveal>
         </div>
 
-        <StaggerGroup className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 md:mt-16 md:grid-cols-3">
-          {channel.videos.map((v) => (
-            <StaggerItem key={v.title}>
-              <a
-                href={channel.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${v.title} — watch on YouTube (@tahoeprime)`}
-                className="group block"
+        <Reveal>
+          <a
+            href={channel.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${channel.feature.title} — watch on YouTube (@tahoeprime)`}
+            className="group mt-12 block md:mt-16"
+          >
+            <div className="relative overflow-hidden">
+              <img
+                src={channel.feature.img}
+                alt={channel.feature.alt}
+                width={1280}
+                height={720}
+                loading="lazy"
+                className="aspect-[16/9] w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] md:aspect-[21/9]"
+              />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/5 to-transparent" />
+              <span
+                aria-hidden
+                className="absolute left-1/2 top-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-snow/60 bg-ink/35 text-snow backdrop-blur-sm transition-colors duration-300 group-hover:border-brass group-hover:bg-brass group-hover:text-ink"
               >
-                <div className="relative overflow-hidden">
-                  <img
-                    src={v.img}
-                    alt={v.alt}
-                    width={800}
-                    height={450}
-                    loading="lazy"
-                    className="aspect-video w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
-                  />
-                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/45 to-transparent" />
-                  <span
-                    aria-hidden
-                    className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-snow/60 bg-ink/35 text-snow backdrop-blur-sm transition-colors duration-300 group-hover:border-brass group-hover:bg-brass group-hover:text-ink"
-                  >
-                    <Play className="ml-0.5 h-5 w-5" />
-                  </span>
-                </div>
-                <div className="mt-4 flex items-center justify-between gap-3 border-t border-[color:var(--line-ink)] pt-4">
-                  <h3 className="font-display text-[1.15rem] leading-tight text-ink" style={{ fontWeight: 440 }}>
-                    {v.title}
-                  </h3>
-                  <span className="eyebrow whitespace-nowrap text-granite-soft">YouTube</span>
-                </div>
-              </a>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
+                <Play className="ml-0.5 h-6 w-6" />
+              </span>
+              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 md:p-8">
+                <p className="font-display text-[1.25rem] leading-tight text-snow md:text-[1.5rem]" style={{ fontWeight: 440 }}>
+                  {channel.feature.title}
+                </p>
+                <span className="eyebrow whitespace-nowrap text-snow/70">{channel.handle}</span>
+              </div>
+            </div>
+          </a>
+        </Reveal>
       </div>
     </section>
   );

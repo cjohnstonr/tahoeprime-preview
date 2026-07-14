@@ -48,8 +48,8 @@ export const hero = {
   headline: "A higher standard for the homes that define Tahoe.",
   support:
     "Luxury representation across Lake Tahoe's North Shore and Truckee corridor — the same care on both sides of the state line.",
+  // §7.1 — one quiet CTA only.
   ctaPrimary: { label: "Begin a conversation", href: "#contact" },
-  ctaSecondary: { label: "See the portfolio", href: "#portfolio" },
 };
 
 /**
@@ -71,16 +71,16 @@ export const story = {
   title: "You are not hiring a listing. You are hiring judgment.",
   // Evocative, first-person, non-factual (mood, not checkable claims) — real copy.
   body: [
-    "I moved to Tahoe for the same reason my clients do: the sense that a place this rare should be lived in slowly, and handed over carefully. Fifteen years later, that is still how I work.",
+    "I moved to Tahoe for the same reason my clients do: the sense that a place this rare should be lived in slowly, and handed over carefully. Years later, that is still how I work.",
     "In a market this small, reputation is the only currency that compounds. So I take fewer clients, learn their home the way I would my own, and represent it with the restraint that luxury actually rewards — the quiet, the patience, the refusal to oversell what does not need it.",
     "The result is not louder marketing. It is a shorter list of people who trust me with the most valuable thing they own, on both shores of the lake.",
   ],
   pullquote:
     "The homes here don’t need to be sold. They need to be understood, then placed with the right person.",
   signName: "Jovanah McKinney",
-  signRole: "Founder, Tahoe Prime",
+  signRole: "REALTOR® · California & Nevada",
   portraitAlt:
-    "Interim portrait slot — a winter Tahoe river canyon stands in until the client’s portrait is provided.",
+    "Interim portrait slot — a Tahoe pier at golden hour stands in until the client’s own portrait is provided.",
 };
 
 /**
@@ -91,43 +91,25 @@ export const story = {
 export const portfolio = {
   eyebrow: "Selected Representation",
   title: "The proof is in the portfolio.",
+  // HONEST interim framing (§7.4 + reviewer P4): the images are Tahoe SETTINGS,
+  // not the homes. The intro says so plainly; captions carry only the verified
+  // region + an obvious $X,XXX,XXX placeholder — no fabricated building or sale.
   intro:
-    "A portfolio of Tahoe homes, shown the way they deserve to be. Interim photography sets the frame; the client’s closed work and figures replace these before launch.",
-  // Titles are generic interim descriptors (not fabricated addresses); the
-  // $X,XXX,XXX figure token keeps every row visibly placeholder. Real address +
-  // sold price + side replace these before launch (see CONTENT_TODO.md).
+    "Her portfolio is a private one, and the sold homes have not yet been cleared for the web. Until they are, these are the Tahoe settings the work happens in — the real listing photography and closing figures take their place before launch.",
   items: [
     {
-      img: "/media/gallery-boat.webp",
-      alt: "Aerial of a boat on glassy turquoise Tahoe water over a granite shelf — interim setting image.",
-      name: "Lakefront Residence",
-      area: "East Shore",
+      img: "/media/gallery-1.webp",
+      alt: "Aerial of a boat on the glassy turquoise water of Tahoe's East Shore — an interim Tahoe setting, not a pictured home.",
+      area: "East Shore · Incline Village",
       meta: "$X,XXX,XXX · Represented Seller",
       span: "wide",
     },
     {
-      img: "/media/gallery-river.webp",
-      alt: "Snow-lined river canyon threading through pine forest — interim setting image.",
-      name: "Mountain Retreat",
+      img: "/media/gallery-2.webp",
+      alt: "A snow-lined river canyon threading the Truckee corridor — an interim Tahoe setting, not a pictured home.",
       area: "Truckee Corridor",
       meta: "$X,XXX,XXX · Represented Buyer",
       span: "tall",
-    },
-    {
-      img: "/media/gallery-meadow.webp",
-      alt: "Rustic fence line below the granite of Olympic Valley — interim setting image.",
-      name: "Valley Estate",
-      area: "Olympic Valley",
-      meta: "$X,XXX,XXX · Represented Seller",
-      span: "std",
-    },
-    {
-      img: "/media/gallery-donner.webp",
-      alt: "Snowy overlook above Donner Lake at first light — interim setting image.",
-      name: "Snow-Country Home",
-      area: "Donner",
-      meta: "$X,XXX,XXX · Represented Buyer",
-      span: "std",
     },
   ],
 };
@@ -145,16 +127,16 @@ export const testimonials = {
   // before launch (see CONTENT_TODO.md); testimonial text/names are never invented.
   items: [
     {
+      context: "Seller · Incline Village",
       quote:
         "A client’s own words go here — two sentences, in their voice, about how the sale felt and what set the experience apart. Held at this measure so the pull-quote’s rhythm reads true today.",
       name: "Client name to follow",
-      detail: "Represented · neighborhood",
     },
     {
+      context: "Buyer · Olympic Valley",
       quote:
         "A second testimonial lives here at the same length — the buyer or seller describing the judgment, the discretion, the outcome. Two sentences is the target, so the layout stays honest before the real quote lands.",
       name: "Client name to follow",
-      detail: "Represented · neighborhood",
     },
   ],
 };
@@ -167,13 +149,13 @@ export const place = {
     "Tahoe is not one market. It is a dozen, separated by a season, a ridgeline, or a state border — and knowing which is which is the whole job.",
   chapters: [
     {
-      img: "/media/place-summer-lake.webp",
+      img: "/media/place-lake.webp",
       alt: "Glassy turquoise Lake Tahoe with paddleboarders and a granite boulder, snow-capped peaks beyond.",
       kicker: "The East Shore",
       line: "Crystal Bay to Incline Village, where the water turns impossible blue and the best docks are never listed.",
     },
     {
-      img: "/media/place-meadow.webp",
+      img: "/media/place-valleys.webp",
       alt: "Golden meadow and rustic fence below the granite face of Olympic Valley.",
       kicker: "The Ski Valleys",
       line: "Olympic Valley and Alpine Meadows — where the right home comes with a mountain in the window.",
@@ -235,17 +217,18 @@ export const channel = {
   eyebrow: "Market Intelligence",
   title: "Tahoe, on the record.",
   intro:
-    "The channel is the market read most agents keep to themselves — neighborhood tours, seasonal reports, and the honest version of what’s selling and why.",
+    "The channel is the market read most agents keep to themselves — the honest version of what’s selling on this lake, and why.",
   href: "https://www.youtube.com/@tahoeprime",
   ctaLabel: "Watch on YouTube",
   handle: "youtube.com/@tahoeprime",
-  // Titles are interim topic descriptors; real video titles + IDs (for true
-  // click-to-play facade embeds) come from the channel — see CONTENT_TODO.md.
-  videos: [
-    { img: "/media/channel-1.webp", title: "The Latest Market Report", alt: "Aerial of a boat on turquoise Tahoe water — interim video thumbnail." },
-    { img: "/media/channel-3.webp", title: "A Two-State Buyer’s Guide", alt: "The Reno–Truckee basin at the state line — interim video thumbnail." },
-    { img: "/media/channel-2.webp", title: "Neighborhood Tour", alt: "Snow-lined Tahoe river canyon — interim video thumbnail." },
-  ],
+  // One large feature still (a ski-country aerial used nowhere else on the page —
+  // reviewer P3, no image appears twice). Real video title + ID for a true
+  // click-to-play facade embed come from the channel — see CONTENT_TODO.md.
+  feature: {
+    img: "/media/channel-1.webp",
+    title: "The latest Tahoe market read",
+    alt: "An overhead aerial of a snow-country ski run above Lake Tahoe — interim feature still for the channel.",
+  },
 };
 
 /** Contact (§7.9). Concierge framing. Form endpoint is a client-provided slot. */
