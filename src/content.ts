@@ -47,7 +47,7 @@ export const hero = {
   eyebrow: "Lake Tahoe · California & Nevada",
   headline: "A higher standard for the homes that define Tahoe.",
   support:
-    "Luxury representation across Lake Tahoe's North Shore and Truckee corridor — the same care on both sides of the state line.",
+    "Luxury representation across Lake Tahoe's North Shore — from Incline Village to Olympic Valley — with the same care on both sides of the state line.",
   // §7.1 — one quiet CTA only.
   ctaPrimary: { label: "Begin a conversation", href: "#contact" },
 };
@@ -91,25 +91,40 @@ export const story = {
 export const portfolio = {
   eyebrow: "Selected Representation",
   title: "The proof is in the portfolio.",
-  // HONEST interim framing (§7.4 + reviewer P4): the images are Tahoe SETTINGS,
-  // not the homes. The intro says so plainly; captions carry only the verified
-  // region + an obvious $X,XXX,XXX placeholder — no fabricated building or sale.
+  // HONEST interim framing (§7.4 + reviewer P4/B4): the images are Tahoe SETTINGS,
+  // not the homes. The intro asserts NOTHING about her business or portfolio state
+  // — only that these are settings and that real photography/figures replace them.
+  // Every area label is one of the nine VERIFIED service areas (reviewer B3).
   intro:
-    "Her portfolio is a private one, and the sold homes have not yet been cleared for the web. Until they are, these are the Tahoe settings the work happens in — the real listing photography and closing figures take their place before launch.",
+    "These are the settings the work happens in — the water, the valleys, the snow country, both sides of the line. Real listing photography and figures take their place here before launch.",
   items: [
     {
       img: "/media/gallery-1.webp",
-      alt: "Aerial of a boat on the glassy turquoise water of Tahoe's East Shore — an interim Tahoe setting, not a pictured home.",
-      area: "East Shore · Incline Village",
+      alt: "Aerial of a boat on glassy turquoise Lake Tahoe water over a granite shelf — an interim Tahoe setting, not a pictured home.",
+      area: "Incline Village",
       meta: "$X,XXX,XXX · Represented Seller",
       span: "wide",
     },
     {
       img: "/media/gallery-2.webp",
-      alt: "A snow-lined river canyon threading the Truckee corridor — an interim Tahoe setting, not a pictured home.",
-      area: "Truckee Corridor",
+      alt: "A snow-lined river canyon threading a pine forest — an interim Tahoe setting, not a pictured home.",
+      area: "Donner Lake",
       meta: "$X,XXX,XXX · Represented Buyer",
       span: "tall",
+    },
+    {
+      img: "/media/gallery-3.webp",
+      alt: "A rustic fence line below the granite of Olympic Valley — an interim Tahoe setting, not a pictured home.",
+      area: "Olympic Valley",
+      meta: "$X,XXX,XXX · Represented Seller",
+      span: "std",
+    },
+    {
+      img: "/media/gallery-4.webp",
+      alt: "Three people walking a wooden pier toward moored boats on Lake Tahoe — an interim Tahoe setting, not a pictured home.",
+      area: "Crystal Bay",
+      meta: "$X,XXX,XXX · Represented Buyer",
+      span: "wide",
     },
   ],
 };
@@ -151,7 +166,7 @@ export const place = {
     {
       img: "/media/place-lake.webp",
       alt: "Glassy turquoise Lake Tahoe with paddleboarders and a granite boulder, snow-capped peaks beyond.",
-      kicker: "The East Shore",
+      kicker: "The North Shore",
       line: "Crystal Bay to Incline Village, where the water turns impossible blue and the best docks are never listed.",
     },
     {
@@ -164,11 +179,11 @@ export const place = {
       img: "/media/place-donner.webp",
       alt: "Snow-covered overlook above the deep blue of Donner Lake at first light.",
       kicker: "Snow Country",
-      line: "Donner Lake, Northstar, and the quiet Truckee addresses that only make sense once you’ve wintered here.",
+      line: "Donner Lake, Northstar, and the quiet snow-country addresses that only make sense once you’ve wintered here.",
     },
     {
       img: "/media/place-reno.webp",
-      alt: "The Reno–Truckee basin at the California–Nevada line beneath snow-dusted peaks.",
+      alt: "A wintry city basin at the California–Nevada state line beneath snow-dusted peaks.",
       kicker: "Two States",
       line: "Licensed in California and Nevada, because on this lake the state line is a strategy, not a border.",
     },
@@ -221,14 +236,14 @@ export const channel = {
   href: "https://www.youtube.com/@tahoeprime",
   ctaLabel: "Watch on YouTube",
   handle: "youtube.com/@tahoeprime",
-  // One large feature still (a ski-country aerial used nowhere else on the page —
-  // reviewer P3, no image appears twice). Real video title + ID for a true
-  // click-to-play facade embed come from the channel — see CONTENT_TODO.md.
-  feature: {
-    img: "/media/channel-1.webp",
-    title: "The latest Tahoe market read",
-    alt: "An overhead aerial of a snow-country ski run above Lake Tahoe — interim feature still for the channel.",
-  },
+  // Two styled facade thumbnails (§7.8, 2–3). Both are distinct ski-country frames
+  // used nowhere else on the page (reviewer B2 "distinct, unused frame"). Each links
+  // out to @tahoeprime; real video titles + IDs for true click-to-play embeds come
+  // from the channel — see CONTENT_TODO.md.
+  videos: [
+    { img: "/media/channel-1.webp", title: "The Latest Market Report", alt: "An overhead aerial of a snow-country ski run above Lake Tahoe — interim video thumbnail." },
+    { img: "/media/channel-2.webp", title: "The Season Ahead", alt: "A snow-country ski run under winter light above Lake Tahoe — interim video thumbnail." },
+  ],
 };
 
 /** Contact (§7.9). Concierge framing. Form endpoint is a client-provided slot. */

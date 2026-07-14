@@ -13,13 +13,14 @@ export default function Portfolio() {
           </div>
         </Reveal>
 
-        {/* Two large frames, asymmetric (wide landscape + tall crop). Titles are the
-            verified REGION shown — honest for scenery; no building noun is implied. */}
+        {/* Four frames in an asymmetric editorial grid (wide landscape alternating
+            with tall crop). Titles are the verified REGION shown — honest for
+            scenery; no building noun is implied. */}
         <StaggerGroup className="mt-14 grid grid-cols-1 gap-x-8 gap-y-14 md:mt-20 md:grid-cols-12">
           {portfolio.items.map((it, i) => {
             const wide = it.span === "wide";
             return (
-              <StaggerItem key={i} className={wide ? "md:col-span-7" : "md:col-span-5"}>
+              <StaggerItem key={i} className={wide ? "md:col-span-8" : "md:col-span-4"}>
                 <figure className="group">
                   <div className="overflow-hidden bg-shore-2">
                     <img
