@@ -43,6 +43,11 @@
 }
 
 /* opacity-derived tokens (not new colors — tints of the six) */
+/* A11Y FLOOR: snow text on --ink must stay >= 55% opacity to clear WCAG AA (~5.7:1).
+   text-snow/40 (~3.6:1) and /45 (~4.29:1) FAIL and were the only color-contrast audit
+   miss (Lighthouse). Do NOT drop readable snow labels below /55 on ink to "re-mute" them
+   — use /55 and let the eyebrow's size/tracking carry the muting instead. --snow-faint
+   below is decorative-only (dividers/scroll cue), never body/label text. */
 :root {
   --snow-soft: rgba(250, 249, 246, 0.66);   /* muted text on ink (AA) */
   --snow-faint: rgba(250, 249, 246, 0.42);

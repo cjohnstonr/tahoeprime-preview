@@ -27,7 +27,10 @@ export default function Testimonials() {
               <figure className="flex h-full flex-col border-t border-[color:var(--hairline-strong)] pt-7">
                 <p className="eyebrow text-brass">{t.context}</p>
                 <blockquote className="d-quote mt-6 text-ink">{t.quote}</blockquote>
-                <figcaption className="mt-8 flex items-center gap-4">
+                {/* mt-auto on desktop drops both attributions to a shared baseline so the
+                    unequal-length quotes don't leave the shorter one's name floating high
+                    (the two columns stretch to equal height in the grid). */}
+                <figcaption className="mt-8 flex items-center gap-4 md:mt-auto md:pt-8">
                   <span className="h-px w-8 bg-brass" />
                   <span className="font-display text-lg text-ink" style={{ fontWeight: 440 }}>
                     {t.name}

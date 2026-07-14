@@ -27,13 +27,20 @@ export default function Contact() {
     window.setTimeout(() => (sendingRef.current = false), 1200);
   };
 
+  // placeholder-snow/45 (~4.29:1 on ink) keeps the hint clearly secondary to entered
+  // text while staying legible — /30 (~2.8:1) fell under the 3:1 practical floor for
+  // placeholder text. (Empty-input placeholders aren't graded by axe, so this is a real-
+  // user legibility fix, not a Lighthouse-score fix.)
   const inputCls =
-    "w-full border-b border-snow/25 bg-transparent py-3 text-snow placeholder-snow/30 outline-none transition-colors focus:border-brass";
+    "w-full border-b border-snow/25 bg-transparent py-3 text-snow placeholder-snow/45 outline-none transition-colors focus:border-brass";
 
   return (
     <section id="contact" className="section-pad scroll-mt-24 bg-ink text-snow">
       <div className="container-tp">
-        <div className="grid gap-14 md:grid-cols-2 md:gap-20">
+        {/* Tighter mobile gap (was gap-14) so the invitation block and the form read as
+            one continuous correspondence rather than two separated cards; desktop keeps
+            the wide two-column gap-20. */}
+        <div className="grid gap-10 md:grid-cols-2 md:gap-20">
           {/* Invitation */}
           <Reveal>
             <p className="eyebrow text-brass-bright">{contact.eyebrow}</p>

@@ -44,10 +44,15 @@ export default function Place() {
     <section id="tahoe" className="section-pad scroll-mt-24 bg-ink text-snow">
       <div className="container-tp">
         <Reveal>
-          <div className="max-w-[52ch]">
-            <p className="eyebrow text-brass-bright">{place.eyebrow}</p>
-            <h2 className="d-section mt-6 text-snow">{place.title}</h2>
-            <p className="lead mt-6 text-snow/65">{place.intro}</p>
+          {/* Two-column header on desktop (title left, intro right at baseline) — same
+              canvas-using treatment as Portfolio so the wide header band isn't a
+              left-clinging column over dead color; stacks on mobile. */}
+          <div className="grid gap-x-12 gap-y-5 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-7">
+              <p className="eyebrow text-brass-bright">{place.eyebrow}</p>
+              <h2 className="d-section mt-6 text-snow">{place.title}</h2>
+            </div>
+            <p className="lead text-snow/65 md:col-span-5 md:pb-1.5">{place.intro}</p>
           </div>
         </Reveal>
 

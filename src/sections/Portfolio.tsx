@@ -9,10 +9,16 @@ export default function Portfolio() {
     <section id="portfolio" className="section-pad scroll-mt-24 bg-ink text-snow">
       <div className="container-tp">
         <Reveal>
-          <div className="max-w-[52ch]">
-            <p className="eyebrow text-brass-bright">{portfolio.eyebrow}</p>
-            <h2 className="d-section mt-6 text-snow">{portfolio.title}</h2>
-            <p className="lead mt-6 text-snow/65">{portfolio.intro}</p>
+          {/* Two-column header on desktop — title left, intro set to the RIGHT at the
+              title's baseline — so the wide canvas carries editorial tension instead of a
+              left-clinging column over a dead right field (desktop reads designed, not
+              stretched-mobile). Collapses to a single stacked column on mobile. */}
+          <div className="grid gap-x-12 gap-y-5 md:grid-cols-12 md:items-end">
+            <div className="md:col-span-7">
+              <p className="eyebrow text-brass-bright">{portfolio.eyebrow}</p>
+              <h2 className="d-section mt-6 text-snow">{portfolio.title}</h2>
+            </div>
+            <p className="lead text-snow/65 md:col-span-5 md:pb-1.5">{portfolio.intro}</p>
           </div>
         </Reveal>
 

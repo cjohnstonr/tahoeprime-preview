@@ -9,8 +9,12 @@ export default function Credibility() {
           lifts the figures out of the bottom-weighted row — reviewer round-6 item 5. The
           note stays a deck under the title, tied in by the brass hairline (round-4). */}
       <div className="container-tp">
-        <div className="grid gap-x-10 gap-y-14 md:grid-cols-12 md:items-start">
-          <Reveal className="md:col-span-4">
+        {/* items-stretch + the narrative column centering vertically closes the empty
+            lower-left field the off-axis stat grid used to leave: the eyebrow/title/rule/
+            note cluster sits centered against the taller staggered numbers rather than
+            clinging to the top (desktop only; mobile stacks normally). */}
+        <div className="grid gap-x-10 gap-y-14 md:grid-cols-12 md:items-stretch">
+          <Reveal className="md:col-span-4 md:flex md:h-full md:flex-col md:justify-center">
             <p className="eyebrow text-brass-bright">Track Record</p>
             <h2 className="d-section mt-5 max-w-[14ch] text-snow">Proof before persuasion.</h2>
             <div className="rule-brass mt-7" />
