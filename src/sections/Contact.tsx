@@ -3,9 +3,10 @@ import { contact, site, socials } from "../content";
 import { Reveal } from "../lib/motion";
 import { Phone, Mail, ArrowRight, socialIcon } from "../lib/icons";
 
-// Static-friendly submit. Default composes a mailto to the client's inbox (set
-// site.email once provided). To collect without an email client, swap this for a
-// Formspree endpoint — see CONTENT_TODO.md. No secrets, no third-party JS.
+// Static-friendly submit: composes a mailto to site.email, which is her REAL published inbox
+// (jovanah@tahoeprime.com, per research/verified_facts.md) — not a placeholder, do not "fix" it.
+// Submitting therefore opens the visitor's mail client; to collect server-side instead, point
+// onSubmit at a Formspree endpoint (CONTENT_TODO.md item C). No secrets, no third-party JS.
 export default function Contact() {
   const [sent, setSent] = useState(false);
   const sendingRef = useRef(false);
@@ -20,7 +21,8 @@ export default function Contact() {
     const message = String(fd.get("message") || "");
     const subject = encodeURIComponent(`Tahoe Prime — a note from ${name || "your site"}`);
     const body = encodeURIComponent(`${message}\n\n— ${name}\n${from}`);
-    // site.email is a placeholder token until the client provides the real inbox.
+    // Brace-strip is vestigial from the placeholder era (tokens rendered as "{{ EMAIL }}");
+    // site.email is a real address now, so this is a no-op kept only as a cheap guard.
     const to = site.email.replace(/[{}]/g, "").trim();
     window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
     setSent(true);
