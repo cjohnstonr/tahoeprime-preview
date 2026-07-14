@@ -14,7 +14,15 @@ export default function Approach() {
           {approach.tracks.map((track, ti) => (
             <div
               key={track.side}
-              className={ti === 1 ? "md:border-l md:border-[color:var(--line-ink)] md:pl-16" : ""}
+              // Second track: a horizontal hairline + top space separates the two
+              // tracks on the phone (where they stack); on desktop that becomes the
+              // vertical rule between the side-by-side columns. Makes the "two tracks,
+              // one standard" parallel unmistakable at both breakpoints.
+              className={
+                ti === 1
+                  ? "border-t border-[color:var(--line-ink)] pt-14 md:border-t-0 md:pt-0 md:border-l md:pl-16"
+                  : ""
+              }
             >
               <Reveal>
                 <p className="font-display text-2xl text-ink" style={{ fontWeight: 430 }}>

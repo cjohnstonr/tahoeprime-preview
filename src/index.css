@@ -94,8 +94,10 @@
     padding-inline: clamp(1.25rem, 5vw, 3.5rem);
   }
   /* Trimmed from the original 9.5rem cap so section-to-section transitions read
-     composed, not cavernous (reviewer item 4b/4c) — still generous at ~108px. */
-  .section-pad { padding-block: clamp(3.75rem, 7.5vw, 6.75rem); }
+     composed, not cavernous (reviewer item 4b/4c) — still generous at ~108px. Mobile
+     floor is 4.25rem: §4 mandates "never under 4rem mobile", and the extra air past
+     that reads as more room-to-breathe on the phone-primary experience (§1). */
+  .section-pad { padding-block: clamp(4.25rem, 7.5vw, 6.75rem); }
 
   .eyebrow {
     font-family: var(--font-sans);
