@@ -42,7 +42,7 @@ export const hero = {
   eyebrow: "Lake Tahoe · California & Nevada",
   headline: "A higher standard for the homes that define Tahoe.",
   support:
-    "Luxury representation with SERHANT. Lake Tahoe — from Incline Village to Olympic Valley, with the same care on both sides of the state line.",
+    "Luxury representation with SERHANT. Lake Tahoe — from Incline Village to Olympic Valley, and the quiet country in between.",
   // §7.1 — one quiet CTA only.
   ctaPrimary: { label: "Begin a conversation", href: "#contact" },
 };
@@ -59,7 +59,7 @@ export const stats = [
   { value: "CA · NV", suffix: "", label: "Two states, one lake" },
 ];
 export const statsNote =
-  "A decade representing buyers and sellers across Lake Tahoe, licensed on both sides of the state line.";
+  "A decade representing buyers and sellers across Lake Tahoe’s most coveted communities.";
 
 export const story = {
   eyebrow: "The Person",
@@ -69,7 +69,7 @@ export const story = {
   // The Q Group, her published vision, and one tasteful line of family texture.
   title: "You are not hiring a listing. You are hiring judgment.",
   body: [
-    "I came to Tahoe in 2012, from Albuquerque, and never found a reason to leave. More than a decade later I represent buyers and sellers across the lake, licensed on both sides of the state line.",
+    "I came to Tahoe in 2012, from Albuquerque, and never found a reason to leave. More than a decade later I represent buyers and sellers across the lake.",
     "My work is with SERHANT. Lake Tahoe, as a partner in The Q Group — the founding team that brought the brand to this market. For you that means elevated marketing and strategic guidance, handled with a concierge's attention from the first conversation to the closing.",
     "My aim is simple: to align where you live with how you want to live. Off the clock, that is ski days and lake days with my husband Tyler and our sons — the same Tahoe life I help my clients build.",
   ],
@@ -97,7 +97,7 @@ export const portfolio = {
   eyebrow: "Selected Representation",
   title: "The proof is in the portfolio.",
   intro:
-    "A selection of recently sold homes across Lake Tahoe — from Truckee to Incline Village and the Palisades, on both sides of the state line.",
+    "A selection of recently sold homes across Lake Tahoe — from Truckee to Incline Village and the Palisades.",
   items: [
     {
       img: "/media/gallery-1.webp",

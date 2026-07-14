@@ -49,7 +49,14 @@ export default function Portfolio() {
                     />
                   </div>
                   <figcaption className="mt-5 border-t border-[color:var(--line-snow)] pt-4">
-                    <div className="flex items-baseline justify-between gap-4">
+                    {/* Cap the caption row on the FULL-width item: justify-between across a
+                        1128px band flung "Sold" ~1100px from the address and read as a bug
+                        rather than a decision. The tag belongs beside its address. */}
+                    <div
+                      className={`flex items-baseline justify-between gap-4 ${
+                        it.span === "full" ? "md:max-w-[42rem]" : ""
+                      }`}
+                    >
                       <h3 className="font-display text-[1.4rem] leading-tight text-snow" style={{ fontWeight: 440 }}>
                         {it.area}
                       </h3>

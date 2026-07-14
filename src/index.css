@@ -169,10 +169,22 @@
 
   .rule-brass { height: 1px; width: 3.5rem; background: var(--color-brass); border: 0; }
 
-  /* Service-area ribbon: a spaced flex-wrap with NO glyph separators, so a wrapped
-     line can never start or end with a dangling middot (reviewer P7). The generous
-     column-gap carries the separation; the display serif keeps each area distinct. */
-  .area-ribbon { display: flex; flex-wrap: wrap; column-gap: 2.25rem; row-gap: 0.9rem; }
+  /* Service-area ribbon: NO glyph separators, so a wrapped line can never start or end with
+     a dangling middot (reviewer P7). The generous column-gap carries the separation.
+     MOBILE is an explicit 2-col grid, NOT the flex-wrap: at 390 a flex-wrap of nine
+     variable-width names collapses into a ragged pseudo-two-column whose second column has
+     no shared left edge (it jumped x≈262↔388) — it read accidental, the one place the band
+     looked inherited from desktop rather than designed for the phone (§1). The grid gives
+     the second column one axis. Desktop keeps the true inline ribbon. */
+  .area-ribbon {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
+    row-gap: 0.9rem;
+  }
+  @media (min-width: 768px) {
+    .area-ribbon { display: flex; flex-wrap: wrap; column-gap: 2.25rem; row-gap: 0.9rem; }
+  }
   .link-underline {
     background-image: linear-gradient(currentColor, currentColor);
     background-size: 0% 1px;
