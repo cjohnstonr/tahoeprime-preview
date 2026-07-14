@@ -29,9 +29,10 @@ function PlaceCard({ c, big }: { c: Chapter; big?: boolean }) {
         }`}
       />
       <figcaption className={`absolute inset-x-0 bottom-0 ${big ? "p-7 md:p-10" : "p-6"}`}>
-        {/* w-fit so the box matches the glyphs; white on desktop for luminance over a
-            bright band (brass can't clear 4.5:1 there), brass kept on mobile. */}
-        <p className="eyebrow w-fit text-brass-bright md:text-snow">{c.kicker}</p>
+        {/* w-fit so the box matches the glyphs, not the card. Snow at BOTH breakpoints —
+            eyebrow colour follows its ground (index.css): snow over photography, because
+            brass can't clear 4.5:1 over a bright band within §4's scrim ceiling. */}
+        <p className="eyebrow w-fit text-snow">{c.kicker}</p>
         {/* noWidow binds the final two words so the display line never strands one word at
             390px; the place names themselves are bound with nbsp in content.ts so the breaker
             can't fracture "Incline Village". d-quote already carries text-wrap:balance. */}

@@ -26,7 +26,7 @@ export default function Channel() {
               href={channel.href}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center gap-3 rounded-full border border-[color:var(--line-ink)] px-6 py-3.5 text-[0.9rem] tracking-wide text-ink transition-colors duration-300 hover:border-brass hover:text-brass"
+              className="group inline-flex items-center gap-3 rounded-full border border-[color:var(--line-ink)] px-6 py-3.5 text-[0.9rem] tracking-wide text-ink transition-colors duration-300 hover:border-brass hover:text-brass-deep"
             >
               <YouTube className="h-5 w-5" />
               {channel.ctaLabel}

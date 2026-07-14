@@ -35,7 +35,7 @@ export default function Approach() {
                 {track.steps.map((s, i) => (
                   <StaggerItem key={s.k}>
                     <div className="flex gap-6 border-t border-[color:var(--line-ink)] pt-6">
-                      <span className="d-sig mt-1 shrink-0 text-2xl leading-none text-brass" style={{ fontStyle: "normal" }}>
+                      <span className="d-sig mt-1 shrink-0 text-2xl leading-none text-brass-deep" style={{ fontStyle: "normal" }}>
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <div>

@@ -33,14 +33,28 @@
   --color-shore-2: #e4dbcd;    /* derived: slightly deeper shore for panels */
   --color-snow: #faf9f6;       /* near-white */
   --color-snow-soft: #f1eee7;  /* derived: soft snow panel */
-  --color-brass: #b08d57;      /* THE accent */
-  --color-brass-bright: #c6a874; /* derived: brass on ink hover/large */
+  --color-brass: #b08d57;      /* THE accent — rules/marks only; NOT legible as text on light */
+  --color-brass-bright: #c6a874; /* derived: brass TEXT on ink (7.60:1) */
+  --color-brass-deep: #7a5f35;   /* derived: brass TEXT on shore/snow (4.82:1 / 5.67:1) */
 
   --font-display: "Fraunces Variable", ui-serif, Georgia, "Times New Roman", serif;
   --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
 }
+
+/* THE ACCENT IS ONE COLOUR, IN THREE GROUND-SPECIFIC VALUES (§4 "one accent"). Which one you
+   use is decided by the GROUND, never by taste — all three are the same brass hue:
+     --brass         #B08D57  rules, hairlines, marks. NEVER text on light: it is 2.50:1 on
+                              --shore, a hard AA failure that Lighthouse does NOT catch (axe
+                              skipped those nodes and still scored a11y 100 — verify with
+                              tools/contrast.mjs, not with a Lighthouse number).
+     --brass-bright  #C6A874  brass TEXT on --ink            (7.60:1)
+     --brass-deep    #7A5F35  brass TEXT on --shore/--snow   (4.82:1 / 5.67:1)
+   EYEBROW COLOUR follows the same ground rule: --brass-bright on ink, --alpine on shore/snow,
+   and --snow over PHOTOGRAPHY. Over a bright hero frame brass cannot reach 4.5:1 without a
+   scrim heavier than §4's 40% ceiling, so photography gets snow — at BOTH breakpoints. Do not
+   "restore" brass on the hero at one breakpoint only; that desync is what this rule prevents. */
 
 /* opacity-derived tokens (not new colors — tints of the six) */
 /* A11Y FLOOR: snow text on --ink must stay >= 55% opacity to clear WCAG AA (~5.7:1).

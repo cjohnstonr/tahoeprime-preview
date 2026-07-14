@@ -39,7 +39,11 @@ export default function Credibility() {
                   </span>
                 )}
               </div>
-              <div className="eyebrow mt-5 text-snow/55">{s.label}</div>
+              {/* leading-[1.45]: .eyebrow sets line-height 1, which is right for a single
+                  line but fuses a WRAPPED label into one block — "YEARS IN THE TAHOE /
+                  MARKET" and "TWO STATES, ONE / LAKE" both wrap at 390, and §4 calls the
+                  eyebrow "the luxury signature". Only the wrapping labels need the leading. */}
+              <div className="eyebrow mt-5 leading-[1.45] text-snow/55">{s.label}</div>
             </StaggerItem>
           ))}
         </StaggerGroup>

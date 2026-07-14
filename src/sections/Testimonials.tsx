@@ -26,7 +26,7 @@ export default function Testimonials() {
           {testimonials.items.map((t, i) => (
             <StaggerItem key={i}>
               <figure className="flex h-full flex-col border-t border-[color:var(--hairline-strong)] pt-7">
-                <p className="eyebrow text-brass">{t.context}</p>
+                <p className="eyebrow text-brass-deep">{t.context}</p>
                 {/* noWidow is visual-only (nbsp), so the client's verbatim words are unchanged
                     — it only stops the last word stranding on its own row at 390px. */}
                 <blockquote className="d-quote mt-6 text-ink">{noWidow(t.quote)}</blockquote>

@@ -91,10 +91,12 @@ export default function Hero() {
       {/* Layer 4 — content, anchored bottom-left (editorial) */}
       <div className="relative flex min-h-[100svh] flex-col justify-end pb-[clamp(3.5rem,9vh,6rem)] pt-28">
         <div className="container-tp text-snow">
-          {/* White on desktop for luminance over the bright horizon (measured ≥4.5:1,
-              round-5 item 1); brass retained on mobile, where it already passes over
-              the darker turquoise it crosses. */}
-          <motion.p className="eyebrow w-fit text-brass-bright md:text-snow" style={{ textShadow: HERO_SHADOW }} animate={line(0)}>
+          {/* Snow at BOTH breakpoints. Eyebrow colour follows its GROUND (see index.css):
+              brass-bright on ink, alpine on shore/snow, snow over PHOTOGRAPHY. Brass cannot
+              reach 4.5:1 over this bright horizon without a scrim past §4's 40% ceiling, so
+              photography gets snow. It used to be brass at 390 and snow at 1440 — the same
+              element rendering two colours by breakpoint. Do not reintroduce that split. */}
+          <motion.p className="eyebrow w-fit text-snow" style={{ textShadow: HERO_SHADOW }} animate={line(0)}>
             {hero.eyebrow}
           </motion.p>
           <motion.h1 className="d-hero mt-6 max-w-[15ch] text-snow" style={{ textShadow: HERO_SHADOW }} animate={line(1)}>
