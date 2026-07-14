@@ -43,23 +43,16 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* Compliance */}
+          {/* Compliance — license lines reproduced VERBATIM from her live-site footer.
+              Rendered as whole strings (not a dt/dd split) so the exact pipe-delimited
+              regulatory disclosure survives intact; see content.ts footer + dossier. */}
           <div className="md:col-span-4">
             <p className="eyebrow text-snow/40">Brokerage &amp; Licensing</p>
-            <dl className="mt-5 space-y-2.5 text-sm text-snow/70">
-              <div className="flex justify-between gap-4">
-                <dt className="text-snow/45">Brokerage</dt>
-                <dd className="text-right">{footer.brokerage}</dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt className="text-snow/45">California</dt>
-                <dd className="text-right tabular-nums">{footer.caDre}</dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt className="text-snow/45">Nevada</dt>
-                <dd className="text-right tabular-nums">{footer.nvLicense}</dd>
-              </div>
-            </dl>
+            <div className="mt-5 space-y-2.5 text-sm leading-relaxed text-snow/70">
+              <p className="tabular-nums">{footer.agentLicense}</p>
+              <p className="tabular-nums">{footer.brokerageLicense}</p>
+              <p className="text-snow/45">{footer.office}</p>
+            </div>
             <div className="mt-6 flex items-center gap-3 text-snow/55">
               <EqualHousing className="h-7 w-7 shrink-0 text-snow/70" />
               <span className="text-xs leading-tight">Equal Housing Opportunity</span>

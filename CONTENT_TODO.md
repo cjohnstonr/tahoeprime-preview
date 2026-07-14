@@ -1,87 +1,82 @@
 # CONTENT_TODO — Tahoe Prime
 
-Everything below is a **placeholder awaiting the client (Jovanah McKinney / Tahoe Prime)**.
-Per content-integrity rules (constitution §8), no sales figure, price, testimonial, license
-number, or contact detail was invented — each renders as an obvious styled token so the layout
-is fully judgeable today, and a developer can swap the token for the real value in minutes.
+**Status as of 2026-07-14: the build is populated with Jovanah McKinney's own published
+content**, harvested from her live site (tahoeprime.com) and her YouTube channel and recorded
+in `../research/verified_facts.md` (the single source of facts). Content integrity still holds:
+every checkable claim on the page traces to that dossier; testimonials are verbatim (trimmed
+only at sentence boundaries, never reworded); anything not published anywhere is still omitted
+rather than invented.
 
-**Almost everything lives in one file:** `src/content.ts`. Edit the value, and every section
-that consumes it updates. Media replacements go in `public/media/`.
+**Almost everything lives in one file:** `src/content.ts`. Media lives in `public/media/`.
 
-> ### ★ HIGHEST-LEVERAGE ASSET — real property photography (§7.4 Portfolio)
-> The single highest-impact thing the client can provide is **professional photography of
-> actual sold/represented homes**. Every portfolio image today is honest interim *Tahoe
-> scenery* (not a pictured home), which the copy states plainly — but a personal-brand
-> luxury site lives or dies on showing the real work. This outranks every other item below.
-> See §3.
+What remains below is **confirmations, one legal check, and optional refinements** — not
+placeholder swaps. Nothing here blocks a review of the design; the two items marked **LEGAL**
+should be resolved with Jovanah before a public launch.
 
 ---
 
-## 1. Credibility figures  — `src/content.ts` → `stats[]`  (renders in the Credibility strip)
-| Field | Placeholder now | Provide |
-|---|---|---|
-| Lifetime sales volume | `$XXX` + `M+` | real closed-volume figure |
-| Highest sale to date | `$X.X` + `M` | real record sale price |
-| Tahoe homes closed | `XXX` + `+` | real transaction count |
-| Years on the lake | `XX` | real years in the market |
+## OPEN — resolve with the client before launch
 
-The count-up animates real numbers automatically once the tokens become digits. If any metric
-does not apply, delete that object from `stats[]` (the grid reflows to 3-up).
+### A. NV license number discrepancy  **(LEGAL)** — `src/content.ts` → `footer.agentLicense`
+Her live-site **footer** prints `NV S.01961488` (8 digits); her **/about** and **/team** cards
+print `NV S.0196488` (7 digits). We render the **footer** form (`NV S.01961488`) because it is her
+current shipped compliance line — but one of the two is a typo on her own site. Confirm the
+correct Nevada license number before launch and update `footer.agentLicense` if needed. The
+JSON-LD identifier in `index.html` (`propertyID: "NV RED"`) must be changed to match.
 
-## 2. Story / bio + portrait  — `src/content.ts` → `story`  ·  `public/media/story-portrait.webp`
-- **Bio prose** (`story.body`): evocative, non-factual copy (no checkable claim — the earlier
-  "fifteen years" line was removed). Confirm or replace with Jovanah's real voice/background.
-- **Portrait image**: currently an **interim Tahoe lake frame** (`story-portrait.webp` — a lone
-  paddleboarder on glassy water). Replace with a real editorial portrait of Jovanah (portrait
-  orientation, ~900×1200 or larger).
+### B. Listing-photo reuse rights  **(LEGAL-ish)** — `public/media/gallery-1..5.webp`
+The five sold-home images are her own listing photography, self-hosted as graded WebP (she is
+leaving Luxury Presence, so nothing hotlinks a CDN). One source frame (843 Tanager) carried an
+"IVR" photographer watermark, which we cropped out. Confirm she holds reuse rights to the MLS
+listing photos for these five closed transactions on her new marketing site.
 
-## 3. ★ Portfolio / notable sales  — `src/content.ts` → `portfolio.items[]`  ·  `public/media/gallery-1..3.webp`
-**Highest-leverage asset (see banner above).** The three frames are honest interim *settings*
-(a snow-country river canyon, a Donner Lake overlook, a Crystal Bay boat aerial) — the intro says
-so and asserts nothing about her business. Every area label is one of the nine verified service
-areas. Per real represented home, provide:
-- **Real listing/sold photography** of the home (replace `gallery-1..3.webp`).
-- **Orientation matters:** the large hero cells (`span: "wide"` and `span: "full"`) expect
-  **landscape** photos; a portrait-oriented photo will need a re-crop or a re-balance of the
-  asymmetric grid (adjust the `span` values in `portfolio.items[]`).
-- **`area`** — the real neighborhood (must stay within the nine verified service areas).
-- **`meta`** — real sold price + side represented (currently `$X,XXX,XXX · Represented Seller/Buyer`).
-- The grid handles 3–6 `items[]`; add or remove once real photography exists.
-
-## 4. Testimonials  — `src/content.ts` → `testimonials.items[]`
-- **2 real client quotes** (replace the self-describing placeholder text). Add a 3rd if desired.
-- **`name`** + **`context`** (e.g. "Seller · Incline Village"). Testimonial text/names are never invented.
-
-## 5. Footer compliance (LEGAL — required before launch)  — `src/content.ts` → `footer`
-| Field | Placeholder now | Provide |
-|---|---|---|
-| Brokerage name | `To be confirmed` | licensed brokerage of record |
-| CA license | `CA DRE #00000000` | real CA DRE number |
-| NV license | `NV S.0000000` | real NV real-estate license number |
-
-Equal Housing Opportunity mark and REALTOR® usage are already in place.
-
-## 6. Contact details  — `src/content.ts` → `site.phone`, `site.phoneHref`, `site.email`
-- **Phone**: `(XXX) XXX-XXXX` → real number; also update `phoneHref` (`tel:+1...`). Used in nav, contact, footer.
-- **Email**: `email@tahoeprime.com` → real inbox. Used in contact + footer.
-
-## 7. YouTube channel  — `src/content.ts` → `channel.videos[]`
-- Two styled facade thumbnails (`channel-1.webp`, `channel-2.webp` — self-made frames, never
-  hotlinked); each links out to the verified channel `youtube.com/@tahoeprime`. **Optional
-  upgrade:** supply real video IDs + titles to turn each thumbnail into a true click-to-play
-  facade embed (inject the `<iframe>` on click) and swap the interim titles.
-
-## 8. Contact form delivery  — `src/sections/Contact.tsx`
-- The form currently composes a **mailto** to `site.email` on submit (no backend, no secrets).
-- **Recommended for production:** point it at a **Formspree** (or similar) endpoint so submissions
-  arrive without opening the visitor's email client. One-line change in `Contact.tsx` (`onSubmit`)
-  plus the endpoint URL. No secret is required client-side for Formspree's public form ID.
+### C. Contact-form delivery — `src/sections/Contact.tsx`
+Still composes a **mailto** to `site.email` on submit (no backend, no secret). For production,
+point `onSubmit` at a **Formspree** (or similar) endpoint so submissions arrive without opening
+the visitor's mail client. One-line change plus the endpoint URL; no client-side secret needed.
 
 ---
 
-## Verified facts already wired (no action needed)
-Agent name (Jovanah McKinney), brand (Tahoe Prime), CA+NV REALTOR® positioning, the four social
-URLs (Instagram / YouTube / Facebook / LinkedIn), the YouTube handle, and the nine service areas
-(Alpine Meadows, Crystal Bay, Donner Lake, Incline Village, North Lake Tahoe, North Shore,
-Northstar, Olympic Valley, Palisades Tahoe Lodge). Hero video + all section imagery are derived
-from the client's own recovered Tahoe reel.
+## OPTIONAL — refinements when she wants them
+
+### D. Stats refresh — `src/content.ts` → `stats[]`
+The three figures are her current **published** claims: `100+` homes sold, `$100M+` total sales,
+`10+` years in the market. The fourth slot is the checkable **CA · NV** positioning fact, not an
+invented number. Refresh the three figures if she has newer published numbers. Do **not** add a
+fourth number that isn't published.
+
+### E. More testimonials — `src/content.ts` → `testimonials.items[]`
+Two are live and verbatim: **Michelle O.** (repeat client, Northstar & Donner Lake) and
+**Abigail & Richard R-S.** (buyer & seller). The dossier holds two more if a third/fourth is
+wanted — **Robert & Barbara W.** (buyer) and **Natalie H.** (buyer). Keep quotes verbatim; trim
+only at sentence boundaries; prefer excerpts without exclamation points (their `!` is their
+voice, but our surrounding copy stays clean).
+
+### F. Video cadence + optional click-to-play — `src/content.ts` → `channel.videos[]`
+Two real videos are wired, with verbatim titles linking to their watch URLs:
+`wQ1gSOWcM6Q` ("Just Listed | Palisades Tahoe Lodge 339, Olympic Valley") and
+`zRZvDMe437c` ("Lake Tahoe Living"). More IDs are on hand (`pqV4MTHzC_Y`, `Sqnk2qfDDYg`,
+`-bc1Ozm3VtI`). Two things she may want later: (1) a refresh cadence as she publishes new
+episodes; (2) an upgrade from "link out" to a true **click-to-play facade** (inject the
+`<iframe>` on click) — the self-hosted still stays the poster so we never hotlink `ytimg`.
+
+---
+
+## Populated — wired from her published content (no action needed)
+- **Identity / positioning:** Jovanah McKinney, REALTOR®, SERHANT. Lake Tahoe (partner in The Q
+  Group); CA + NV. Social URLs, YouTube handle, nine service areas.
+- **Contact:** phone `(530) 414-6500` / `tel:+15304146500`, email `jovanah@tahoeprime.com`
+  (nav, contact, footer, JSON-LD).
+- **Stats:** 100+ / $100M+ / 10+ / CA · NV (count-up animates the three numbers).
+- **Story:** real editorial portrait (`story-portrait.webp`), bio rewritten in site voice from
+  dossier facts (2012 arrival from Albuquerque, decade+ CA+NV, SERHANT./Q Group, one line of
+  family texture), signature preserved.
+- **Portfolio:** five real closed sales with her own graded listing photography — Skislope Way
+  (Truckee), Tanager St (Incline Village), Eastbourne Ct (Truckee), North Ridge Dr (Carnelian
+  Bay), Shirley Canyon Rd #702 (Palisades Tahoe Lodge). Captions: address · city/state · price ·
+  specs, marked **Sold**. Represented side is **not** published per listing, so it is never claimed.
+- **Footer compliance:** verbatim — `Jovanah McKinney | CA DRE# 01981498 | NV S.01961488` and
+  `Serhant California, Inc | CA DRE# 02440323`, plus office address, EHO mark, REALTOR®.
+- **Structured data (`index.html`):** JSON-LD RealEstateAgent with real telephone, email, postal
+  address (SERHANT., 201 Shirley Canyon Rd, Olympic Valley CA 96146), CA/NV license identifiers,
+  and brokerage (`worksFor`).

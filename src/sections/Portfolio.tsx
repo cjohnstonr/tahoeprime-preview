@@ -16,9 +16,10 @@ export default function Portfolio() {
           </div>
         </Reveal>
 
-        {/* Three frames in an asymmetric editorial grid: a wide landscape beside a
-            tall crop, then a full-bleed band. Titles are the verified REGION shown —
-            honest for scenery; no building noun is implied. */}
+        {/* Real sold transactions in an asymmetric editorial grid: two wide/tall pairs
+            over a full-bleed band (spans wide,tall,wide,tall,full), descending by price.
+            Each caption is address + city/state · price · specs, marked Sold. Represented
+            side is NOT published per listing, so it is never claimed (dossier rule). */}
         <StaggerGroup className="mt-14 grid grid-cols-1 gap-x-8 gap-y-14 md:mt-20 md:grid-cols-12">
           {portfolio.items.map((it, i) => {
             const col = it.span === "full" ? "md:col-span-12" : it.span === "wide" ? "md:col-span-8" : "md:col-span-4";
@@ -41,7 +42,7 @@ export default function Portfolio() {
                       <h3 className="font-display text-[1.4rem] leading-tight text-snow" style={{ fontWeight: 440 }}>
                         {it.area}
                       </h3>
-                      <span className="eyebrow whitespace-nowrap text-brass-bright">Interim setting</span>
+                      <span className="eyebrow whitespace-nowrap text-brass-bright">Sold</span>
                     </div>
                     <div className="mt-2 text-sm tracking-wide text-snow/55">{it.meta}</div>
                   </figcaption>

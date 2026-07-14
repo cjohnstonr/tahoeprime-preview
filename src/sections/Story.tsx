@@ -20,14 +20,6 @@ export default function Story() {
                   loading="lazy"
                   className="aspect-[4/5] w-full object-cover object-top md:aspect-[3/4]"
                 />
-                {/* Explicit interim marker so the lake frame reads as a placeholder, not
-                    a finished portrait choice (§8 consistency with the gallery's "Interim
-                    setting" tags — reviewer round-6 item 4). Overlay only: swapping in the
-                    real portrait means replace the webp + delete this span, zero layout
-                    change (the aspect-locked image slot is unchanged). */}
-                <span className="absolute right-4 top-4 inline-flex items-center bg-ink/70 px-3 py-1.5 text-[0.6rem] uppercase tracking-[0.2em] text-brass-bright backdrop-blur-sm">
-                  Interim — portrait to follow
-                </span>
                 <span aria-hidden className="absolute left-0 top-0 h-14 w-px bg-brass/70" />
                 <figcaption className="mt-4 flex items-center gap-3 text-xs tracking-wide text-granite-soft">
                   <span className="h-px w-6 bg-brass" />

@@ -8,8 +8,8 @@ import { Play, YouTube, ArrowRight } from "../lib/icons";
 // cards that carry the section's visual mass. Net read: a light band with dark
 // anchors that steps DOWN into the ink Contact closer — neither "two identical
 // lights" (How→Channel) nor "three darks" (Channel→Contact→Footer). The covers keep
-// the round-5 episode treatment (brand eyebrow + evocative title, tokens only, no
-// fabricated counts/dates/episode numbers).
+// the round-5 episode treatment (brand eyebrow + title). Titles are now verbatim from
+// her channel and each card links to its real watch URL (no fabricated counts/dates).
 export default function Channel() {
   return (
     <section className="section-pad bg-snow text-granite">
@@ -39,15 +39,15 @@ export default function Channel() {
           {channel.videos.map((v) => (
             <StaggerItem key={v.title}>
               <a
-                href={channel.href}
+                href={v.href}
                 target="_blank"
                 rel="noreferrer"
                 aria-label={`${v.title} — watch on YouTube (@tahoeprime)`}
                 className="group block"
               >
                 {/* Large dark card: ink ring + drop shadow frame it on the light bg,
-                    and a full-card scrim (not just the bottom) so the imagery reads as
-                    dark visual mass even on the high-key ski aerial. */}
+                    and a full-card scrim (not just the bottom) so the interior stills
+                    read as dark visual mass and the title stays legible over them. */}
                 <div className="relative aspect-[3/2] overflow-hidden bg-ink ring-1 ring-ink/15 shadow-[0_28px_70px_-34px_rgba(11,29,38,0.6)]">
                   <img
                     src={v.img}

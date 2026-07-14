@@ -162,3 +162,60 @@ rendered background, computes WCAG contrast vs the palest pixels): **5.73:1 vs t
 None of the six §4 hexes were changed — the palette is used exactly as specified. Only
 opacity/tint *derivations* of them were added (listed above) for muted text, hairlines, and
 layered dark panels. Reason to change a base hex would be recorded here; there was none.
+
+## Round 8 — content population (dossier-sourced, 2026-07-14)
+
+The placeholder tokens were replaced with Jovanah's **own published content**, harvested from her
+live site (tahoeprime.com) and YouTube into `../research/verified_facts.md` — the single source of
+facts. Rule for the round: **content swap only, plus the specific tag removals below. No layout,
+type, motion, or token changes** — same components, same spacing, same grade discipline. Integrity
+held: every checkable claim traces to the dossier; testimonials are verbatim (trimmed only at
+sentence boundaries); anything unpublished stays omitted. Our own copy keeps zero exclamation
+points — a client's verbatim `!` is their voice, and we chose excerpts that avoid it where a clean
+boundary allowed.
+
+What changed, section by section:
+- **Story:** the "INTERIM — PORTRAIT TO FOLLOW" overlay tag was deleted and the real editorial
+  portrait wired (`story-portrait.webp`, she's on a dock lakeside). Bio rewritten in site voice
+  from dossier facts only; signature block unchanged.
+- **Portfolio:** five real closed sales replace the interim scenery, populated into the existing
+  `span` vocabulary (`wide, tall, wide, tall, full` — two asymmetric rows over a full band,
+  descending by price). The per-item brass tag changed from "Interim setting" → **"Sold"**.
+  Captions are address · city/state · price · specs; the represented side is **not** published per
+  listing, so it is never claimed.
+- **Testimonials:** two verbatim client quotes (Michelle O.; Abigail & Richard R-S.).
+- **Footer:** the dt/dd license table was replaced by two **verbatim** whole-string lines so the
+  pipe-delimited regulatory disclosure survives intact (`… | CA DRE# … | NV S.…`). EHO + REALTOR®
+  retained.
+- **Channel:** two real videos — verbatim titles, each card links to its **own** watch URL
+  (`v.href`, not the channel URL). Stills are self-hosted graded frames from her tours; never a
+  hotlinked `ytimg` thumbnail.
+- **`index.html`:** JSON-LD gained real `telephone`, `email`, `address`, CA/NV license
+  `identifier`s, and `worksFor` (brokerage). Hero support line now names SERHANT. Lake Tahoe.
+
+### Round-8 grades are GENTLER than the locked round-5 family grade
+The round-5 grade table above (hero/place/channel/gallery-1..3) describes the **now-superseded
+interim scenery** under the heavy alpine-desaturation family grade. That grade exists to make a
+dozen *mood* frames read as one muted shoot. Real listing photos and a real portrait have a
+different job: they must stay **appealing and true**, not muted into sameness. So Round-8 media
+uses three lighter grades, calibrated by eye against the originals:
+- **`HOME_GRADE`** (5 portfolio homes): `eq=saturation=0.86:contrast=1.035:gamma=0.99` + a slight
+  cool colorbalance + a gentle black-lift curve. Homes stay warm and inviting; the set still reads
+  as one collection.
+- **`PORTRAIT_GRADE`** (portrait): `eq=saturation=0.93:contrast=1.02:gamma=0.995` + a whisper of
+  cool balance. Skin stays true; nothing is pushed.
+- **`CHANNEL_GRADE`** (2 interior stills): closer to the family desaturation so the dark
+  scrimmed cards keep their visual mass, but not so heavy the interiors turn murky.
+
+The `place-*` frames (Sense of Place) remain **mood**, so they keep the round-5 family grade — they
+were not repopulated. The eyebrow-contrast measurement above still governs the hero (unchanged).
+
+### Two content-integrity fixes during the swap
+- **Watermark removed:** the 843 Tanager source frame carried an "IVR" photographer watermark in
+  the bottom-left. Re-cropped the source (`crop=1086:670:0:0`) before re-grading so `gallery-2.webp`
+  ships clean — republishing a third-party watermark is not acceptable, and photo-reuse rights are
+  logged in CONTENT_TODO regardless.
+- **Alts corrected to what's actually in frame:** two draft alts overclaimed a water view (Tanager
+  "on the Nevada shore"; North Ridge "above the lake's west shore"). Both homes are forested with
+  no lake in the frame, so the alts were rewritten to describe the real image (trees; dusk glow
+  among pines). Alt text is a claim like any other.
