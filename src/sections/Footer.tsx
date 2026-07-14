@@ -16,11 +16,12 @@ export default function Footer() {
               </span>
             </div>
             <p className="mt-5 max-w-[34ch] text-sm leading-relaxed text-snow/55">{footer.colophon}</p>
-            <div className="mt-7 flex items-center gap-5 text-snow/55">
+            {/* 44x44 tap targets (reviewer item 8) */}
+            <div className="mt-6 -mx-3 flex items-center text-snow/55">
               {socials.map((s) => {
                 const Icon = socialIcon[s.label as keyof typeof socialIcon];
                 return (
-                  <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} className="hover:text-brass-bright transition-colors">
+                  <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} className="inline-flex h-11 w-11 items-center justify-center hover:text-brass-bright transition-colors">
                     <Icon className="h-5 w-5" />
                   </a>
                 );

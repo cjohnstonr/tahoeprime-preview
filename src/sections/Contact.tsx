@@ -51,11 +51,13 @@ export default function Contact() {
               </a>
             </div>
 
-            <div className="mt-9 flex items-center gap-5 text-snow/55">
+            {/* -mx-3 offsets the padding so icons align to the edge; p-3 gives a
+                44x44 tap target around each 20px glyph (reviewer item 8). */}
+            <div className="mt-8 -mx-3 flex items-center text-snow/55">
               {socials.map((s) => {
                 const Icon = socialIcon[s.label as keyof typeof socialIcon];
                 return (
-                  <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} className="hover:text-brass-bright transition-colors">
+                  <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} className="inline-flex h-11 w-11 items-center justify-center hover:text-brass-bright transition-colors">
                     <Icon className="h-5 w-5" />
                   </a>
                 );
