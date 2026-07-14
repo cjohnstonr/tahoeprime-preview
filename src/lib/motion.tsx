@@ -87,9 +87,9 @@ export function StaggerItem({
 
 /**
  * Count-up for the credibility strip. Parses a leading integer out of the value
- * and counts to it once on reveal; if the value carries no number (a placeholder
- * token like "$XXX"), it simply renders the token. Swapping a token for a real
- * figure activates the animation automatically.
+ * and counts to it once on reveal; if the value carries no number (e.g. the
+ * non-numeric "CA · NV" positioning stat), it simply renders the value as-is.
+ * Numeric stats ("100+", "$100M+") animate on reveal.
  */
 export function CountUp({ value, className }: { value: string; className?: string }) {
   const reduce = useReducedMotion();
@@ -101,18 +101,26 @@ export function CountUp({ value, className }: { value: string; className?: strin
     return reduce ? value : `${match[1]}0${match[3]}`;
   });
 
+  // Re-parse inside the effect and depend on the STABLE `value` string, not the
+  // `match` array. `value.match()` returns a fresh array reference every render, so
+  // depending on `match` made each onUpdate→setDisplay re-render re-run this effect,
+  // stopping and restarting animate(0, target) from zero every frame — the number
+  // never climbed. Latent until round 8: rounds 4-7 used non-numeric tokens (match
+  // === null, effect early-returned), so the numeric path first ran with real stats.
   useEffect(() => {
-    if (!match || reduce || !inView) return;
-    const prefix = match[1];
-    const target = parseInt(match[2].replace(/,/g, ""), 10);
-    const suffix = match[3];
+    if (reduce || !inView) return;
+    const m = value.match(/^(\D*)(\d[\d,]*)(.*)$/);
+    if (!m) return;
+    const prefix = m[1];
+    const target = parseInt(m[2].replace(/,/g, ""), 10);
+    const suffix = m[3];
     const controls = animate(0, target, {
       duration: 1.15,
       ease: [0.22, 1, 0.36, 1],
       onUpdate: (v) => setDisplay(`${prefix}${Math.round(v).toLocaleString()}${suffix}`),
     });
     return () => controls.stop();
-  }, [inView, match, reduce]);
+  }, [inView, value, reduce]);
 
   return (
     <span ref={ref} className={className}>
