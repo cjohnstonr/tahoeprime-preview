@@ -30,6 +30,11 @@ export default function Portfolio() {
           {portfolio.items.map((it, i) => {
             const col = it.span === "full" ? "md:col-span-12" : it.span === "wide" ? "md:col-span-8" : "md:col-span-4";
             const aspect = it.span === "full" ? "aspect-[16/10] md:aspect-[21/9]" : it.span === "wide" ? "aspect-[16/10]" : "aspect-[4/5]";
+            // "tall" frames put a LANDSCAPE listing photo into a 4/5 portrait window, so a
+            // default centre object-cover crops to the middle of the shot — which on these
+            // driveway-forward listing photos is the garage door, not the house. Anchor the
+            // crop above centre so the building fills the frame (§7.4 "work as art").
+            const objPos = it.span === "tall" ? "object-[50%_30%]" : "";
             return (
               <StaggerItem key={i} className={col}>
                 <figure className="group">
@@ -40,7 +45,7 @@ export default function Portfolio() {
                       width={it.span === "tall" ? 900 : 1280}
                       height={it.span === "tall" ? 1125 : 800}
                       loading="lazy"
-                      className={`w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] ${aspect}`}
+                      className={`w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] ${aspect} ${objPos}`}
                     />
                   </div>
                   <figcaption className="mt-5 border-t border-[color:var(--line-snow)] pt-4">

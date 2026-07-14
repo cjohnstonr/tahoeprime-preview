@@ -39,7 +39,18 @@ export default function Story() {
           <div className="md:col-span-6 md:col-start-7 md:row-span-2 md:py-2">
             <Reveal>
               <p className="eyebrow text-alpine">{story.eyebrow}</p>
-              <h2 className="d-section mt-6 max-w-[18ch] text-ink">{noWidow(story.title)}</h2>
+              {/* HAND-BROKEN, not reflowed: the title is a rhetorical parallel ("You are not
+                  hiring a listing. / You are hiring judgment.") and letting it wrap starts the
+                  second sentence mid-line, destroying the very structure the line is built on.
+                  Each sentence gets its own block so the parallel survives at BOTH breakpoints
+                  (§1 — the phone is not an afterthought). Sentences still wrap internally. */}
+              <h2 className="d-section mt-6 max-w-[18ch] text-ink">
+                {story.title.split(/(?<=\.)\s+/).map((sentence, i) => (
+                  <span key={i} className="block">
+                    {noWidow(sentence)}
+                  </span>
+                ))}
+              </h2>
             </Reveal>
 
             <div className="mt-9 space-y-6 text-[1.02rem] leading-relaxed text-granite body-measure">

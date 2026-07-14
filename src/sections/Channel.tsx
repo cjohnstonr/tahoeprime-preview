@@ -79,13 +79,11 @@ export default function Channel() {
                     </h3>
                   </div>
                 </div>
-                <div className="mt-4 flex items-center justify-between gap-3">
-                  <span className="eyebrow whitespace-nowrap text-granite-soft">Tahoe market intelligence</span>
-                  <span className="inline-flex items-center gap-1.5 whitespace-nowrap text-[0.82rem] tracking-wide text-ink transition-colors group-hover:text-brass">
-                    Watch on YouTube
-                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                  </span>
-                </div>
+                {/* The per-card "Tahoe market intelligence" + "Watch on YouTube" strip was
+                    deleted: with the section eyebrow, the section CTA pill and a play button on
+                    every cover, "Watch on YouTube" was saying itself three times in one viewport
+                    and "market intelligence" three times. The play button and the card-wide link
+                    (aria-label) already carry the affordance. §1 — restraint is the luxury. */}
               </a>
             </StaggerItem>
           ))}

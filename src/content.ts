@@ -42,7 +42,7 @@ export const hero = {
   eyebrow: "Lake Tahoe · California & Nevada",
   headline: "A higher standard for the homes that define Tahoe.",
   support:
-    "Luxury representation with SERHANT. Lake Tahoe — from Incline Village to Olympic Valley, with the same care on both sides of the state line.",
+    "Luxury representation with SERHANT. Lake Tahoe — from Incline Village to Olympic Valley, with the same care on both sides of the state line.",
   // §7.1 — one quiet CTA only.
   ctaPrimary: { label: "Begin a conversation", href: "#contact" },
 };
@@ -97,7 +97,7 @@ export const portfolio = {
   eyebrow: "Selected Representation",
   title: "The proof is in the portfolio.",
   intro:
-    "A selection of recently sold homes across Lake Tahoe — from Truckee to Incline Village and the Palisades, on both sides of the state line.",
+    "A selection of recently sold homes across Lake Tahoe — from Truckee to Incline Village and the Palisades, on both sides of the state line.",
   items: [
     {
       img: "/media/gallery-1.webp",
@@ -108,7 +108,7 @@ export const portfolio = {
     },
     {
       img: "/media/gallery-2.webp",
-      alt: "843 Tanager Street, Incline Village — a sold three-bedroom wood-sided home set among the trees on Tahoe’s Nevada side.",
+      alt: "843 Tanager Street, Incline Village — a sold three-bedroom wood-sided home set among the trees on Tahoe’s Nevada side.",
       area: "843 Tanager Street",
       meta: "Incline Village, NV · $1,675,000",
       span: "tall",
@@ -190,9 +190,9 @@ export const place = {
   ],
   areas: [
     "Alpine Meadows",
-    "Crystal Bay",
+    "Crystal Bay",
     "Donner Lake",
-    "Incline Village",
+    "Incline Village",
     "North Lake Tahoe",
     "North Shore",
     "Northstar",
@@ -269,9 +269,9 @@ export const footer = {
   // research/verified_facts.md). Do NOT reformat the pipes or license strings —
   // they are her shipped regulatory disclosure. NV number uses the 8-digit footer
   // form; her /about card shows a 7-digit variant (S.0196488) flagged in CONTENT_TODO.
-  agentLicense: "Jovanah McKinney | CA DRE# 01981498 | NV S.01961488",
-  brokerageLicense: "Serhant California, Inc | CA DRE# 02440323",
-  office: "SERHANT. · 201 Shirley Canyon Rd, Olympic Valley, CA 96146",
+  agentLicense: "Jovanah McKinney | CA DRE# 01981498 | NV S.01961488",
+  brokerageLicense: "Serhant California, Inc | CA DRE# 02440323",
+  office: "SERHANT. · 201 Shirley Canyon Rd, Olympic Valley, CA 96146",
   wordmark: "Tahoe Prime",
   colophon: "Jovanah McKinney · REALTOR® · SERHANT. Lake Tahoe",
 };

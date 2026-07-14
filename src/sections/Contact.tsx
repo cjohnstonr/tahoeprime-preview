@@ -1,7 +1,7 @@
 import { useRef, useState, type FormEvent } from "react";
-import { contact, site, socials } from "../content";
+import { contact, site } from "../content";
 import { Reveal } from "../lib/motion";
-import { Phone, Mail, ArrowRight, socialIcon } from "../lib/icons";
+import { Phone, Mail, ArrowRight } from "../lib/icons";
 import { noWidow } from "../lib/text";
 
 // Static-friendly submit: composes a mailto to site.email, which is her REAL published inbox
@@ -61,20 +61,9 @@ export default function Contact() {
               </a>
             </div>
 
-            {/* -mx-3 offsets the padding so icons align to the edge; the 44x44 link is the
-                tap target. Glyphs sit at 1.4rem/snow-70 (not 1.25rem/snow-55): these thin
-                monoline marks were the faintest, smallest thing on the phone, and this is the
-                closer — the mark has to look placed, not inherited. Do not shrink below 1.4rem. */}
-            <div className="mt-8 -mx-3 flex items-center text-snow/70">
-              {socials.map((s) => {
-                const Icon = socialIcon[s.label as keyof typeof socialIcon];
-                return (
-                  <a key={s.label} href={s.href} target="_blank" rel="noreferrer" aria-label={s.label} className="inline-flex h-11 w-11 items-center justify-center hover:text-brass-bright transition-colors">
-                    <Icon className="h-[1.4rem] w-[1.4rem]" />
-                  </a>
-                );
-              })}
-            </div>
+            {/* The social row lives ONCE, in the footer — it used to render here too, so the
+                same four marks appeared twice inside ~470px of the closing sequence. The closer
+                should end on the invitation (phone + email), not on a second icon rack. */}
           </Reveal>
 
           {/* Correspondence form */}
